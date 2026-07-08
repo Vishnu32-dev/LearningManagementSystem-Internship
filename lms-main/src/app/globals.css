@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  /* Sleepwell custom colors */
+  --color-sw-navy: #1A2744;
+  --color-sw-navy-mid: #2D3E5F;
+  --color-sw-navy-light: #4A5E80;
+  --color-sw-green: #5E9A64;
+  --color-sw-green-light: #E6F2E8;
+  --color-sw-green-dark: #3D6B42;
+  --color-sw-gold: #C49A2A;
+  --color-sw-gold-light: #FFF6DC;
+  --color-sw-blue: #6BA5C4;
+  --color-sw-blue-light: #E1EFF6;
+  --color-sw-red: #D45B5B;
+  --color-sw-cream: #FEFBF4;
+  --color-sw-card: #FFF8ED;
+  --color-sw-card-alt: #F5EFE3;
+  --color-sw-border: #E8E0D4;
+  --color-sw-text-muted: #7A8599;
+  --color-sw-purple: #8B5FBF;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #FEFBF4;
+  --foreground: #1A2744;
+  --card: #FFF8ED;
+  --card-foreground: #1A2744;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A2744;
+  --primary: #5E9A64;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E6F2E8;
+  --secondary-foreground: #3D6B42;
+  --muted: #F5EFE3;
+  --muted-foreground: #7A8599;
+  --accent: #FFF6DC;
+  --accent-foreground: #C49A2A;
+  --destructive: #D45B5B;
+  --border: #E8E0D4;
+  --input: #E8E0D4;
+  --ring: #5E9A64;
+  --chart-1: #5E9A64;
+  --chart-2: #6BA5C4;
+  --chart-3: #C49A2A;
+  --chart-4: #8B5FBF;
+  --chart-5: #D45B5B;
+  --sidebar: #1A2744;
+  --sidebar-foreground: #E8E0D4;
+  --sidebar-primary: #5E9A64;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #2D3E5F;
+  --sidebar-accent-foreground: #E8E0D4;
+  --sidebar-border: #2D3E5F;
+  --sidebar-ring: #5E9A64;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', var(--font-geist-sans), sans-serif;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #E8E0D4;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7A8599;
+}
+
+/* Sleepwell badge styles */
+.badge-draft { background: #F5EFE3; color: #7A8599; }
+.badge-pending { background: #FFF6DC; color: #C49A2A; }
+.badge-review { background: #E1EFF6; color: #6BA5C4; }
+.badge-approved { background: #E6F2E8; color: #5E9A64; }
+.badge-published { background: #5E9A64; color: #FFFFFF; }
+.badge-archived { background: #7A8599; color: #FFFFFF; }
+.badge-rejected { background: #FDE8E8; color: #D45B5B; }
+.badge-critical { background: #D45B5B; color: #FFFFFF; }
+.badge-important { background: #C49A2A; color: #FFFFFF; }
+.badge-informational { background: #6BA5C4; color: #FFFFFF; }

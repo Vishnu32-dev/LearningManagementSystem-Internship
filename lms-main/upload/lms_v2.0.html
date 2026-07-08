@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Sleepwell LMS — Sales Champion Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --bg:#FEFBF4;--card:#FFF8ED;--card-alt:#F5EFE3;
+  --green:#5E9A64;--green-light:#E6F2E8;--green-dark:#3D6B42;--green-glow:rgba(94,154,100,0.25);
+  --blue:#6BA5C4;--blue-light:#E1EFF6;
+  --navy:#1A2744;--navy-mid:#2D3E5F;--navy-light:#4A5E80;
+  --gold:#C49A2A;--gold-light:#FFF6DC;--gold-glow:rgba(196,154,42,0.3);
+  --red:#D45B5B;--purple:#8B5FBF;
+  --text:#1A2744;--text-muted:#7A8599;--border:#E8E0D4;--white:#FFFFFF;
+  --shadow-sm:0 2px 8px rgba(26,39,68,0.06);
+  --shadow-md:0 4px 20px rgba(26,39,68,0.08);
+  --shadow-lg:0 8px 40px rgba(26,39,68,0.12);
+  --shadow-nav:0 8px 32px rgba(26,39,68,0.14);
+  --radius:16px;--radius-sm:10px;--radius-xs:6px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;-webkit-font-smoothing:antialiased;}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);
+  background:#E8E0D4;display:flex;justify-content:center;align-items:center;
+  min-height:100vh;overflow:hidden;
+  background:linear-gradient(135deg,#E8E0D4 0%,#D8D0C4 50%,#E2DAD0 100%);
+}
+body::before{content:'';position:fixed;top:-20%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(94,154,100,0.06) 0%,transparent 70%);border-radius:50%;pointer-events:none;}
+body::after{content:'';position:fixed;bottom:-20%;left:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(107,165,196,0.06) 0%,transparent 70%);border-radius:50%;pointer-events:none;}
+
+#phone{
+  width:393px;height:852px;border-radius:48px;border:6px solid var(--navy);
+  background:var(--bg);position:relative;overflow:hidden;
+  box-shadow:0 30px 100px rgba(0,0,0,0.25),0 0 0 2px rgba(255,255,255,0.1) inset;flex-shrink:0;
+}
+#phone::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:126px;height:32px;background:var(--navy);border-radius:0 0 20px 20px;z-index:200;}
+#status-bar{position:absolute;top:0;left:0;right:0;height:52px;z-index:150;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 6px;font-size:12px;font-weight:600;color:var(--navy);}
+#status-bar .ns{width:126px;}
+
+#screens{position:absolute;top:52px;left:0;right:0;bottom:0;overflow:hidden;}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease;pointer-events:none;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.screen::-webkit-scrollbar{display:none;}
+.screen.active{opacity:1;transform:translateY(0);pointer-events:auto;}
+
+/* NAV */
+#bottom-nav{
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+  width:calc(100% - 32px);max-width:360px;height:66px;
+  background:rgba(255,255,255,0.88);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-radius:33px;box-shadow:var(--shadow-nav),0 0 0 1px rgba(255,255,255,0.6) inset;
+  display:flex;align-items:center;justify-content:space-around;z-index:180;padding:0 4px;
+}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 12px;border-radius:20px;cursor:pointer;transition:all .25s ease;-webkit-tap-highlight-color:transparent;}
+.nav-item i{font-size:18px;color:var(--text-muted);transition:all .25s ease;}
+.nav-item span{font-size:10px;font-weight:600;color:var(--text-muted);transition:all .25s ease;}
+.nav-item.active{background:var(--green-light);}
+.nav-item.active i{color:var(--green-dark);}
+.nav-item.active span{color:var(--green-dark);}
+#bottom-nav{transition:opacity .3s ease;}
+#jhapki-btn{transition:all .3s ease;}
+
+/* JHAPKI */
+#jhapki-btn{
+  position:absolute;bottom:90px;right:20px;width:52px;height:52px;border-radius:50%;border:none;cursor:pointer;z-index:185;
+  background:linear-gradient(135deg,var(--green),var(--green-dark));box-shadow:0 6px 20px rgba(61,107,66,0.35);
+  display:flex;align-items:center;justify-content:center;transition:all .3s ease;animation:jf 3s ease-in-out infinite;
+}
+#jhapki-btn:hover{transform:scale(1.08);animation:none;}
+@keyframes jf{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+#jhapki-btn svg{width:28px;height:28px;}
+
+/* XP TOAST */
+#xp-toast{
+  position:absolute;top:60px;left:50%;transform:translateX(-50%) translateY(-20px);
+  background:linear-gradient(135deg,var(--gold),#D4AA3A);color:var(--white);
+  padding:10px 24px;border-radius:24px;font-size:14px;font-weight:700;
+  box-shadow:0 4px 20px var(--gold-glow);opacity:0;pointer-events:none;z-index:280;
+  transition:all .4s cubic-bezier(.32,.72,0,1);display:flex;align-items:center;gap:8px;
+}
+#xp-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* CONFETTI */
+.confetti-piece{position:absolute;z-index:50;pointer-events:none;width:8px;height:8px;border-radius:2px;}
+@keyframes confettiFall{0%{opacity:1;transform:translateY(0) rotate(0deg) scale(1);}100%{opacity:0;transform:translateY(80px) rotate(360deg) scale(0.3);}}
+
+/* ===== ONBOARDING ===== */
+#onboarding{position:absolute;inset:0;z-index:300;background:var(--bg);display:flex;flex-direction:column;transition:opacity .5s ease,transform .5s ease;}
+#onboarding.hidden{opacity:0;transform:scale(0.95);pointer-events:none;}
+.ob-slide{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 32px;text-align:center;transition:opacity .4s ease,transform .4s ease;}
+.ob-slide.hid{opacity:0;transform:translateX(40px);position:absolute;inset:0;pointer-events:none;}
+.ob-slide.prev{opacity:0;transform:translateX(-40px);position:absolute;inset:0;pointer-events:none;}
+.ob-icon{width:120px;height:120px;border-radius:36px;display:flex;align-items:center;justify-content:center;margin-bottom:32px;font-size:48px;}
+.ob-icon.i1{background:linear-gradient(135deg,var(--green-light),#D0E8D3);color:var(--green-dark);}
+.ob-icon.i2{background:linear-gradient(135deg,var(--blue-light),#C8DFF0);color:#4A8AB0;}
+.ob-icon.i3{background:linear-gradient(135deg,var(--gold-light),#F5E6B8);color:var(--gold);}
+.ob-title{font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy);margin-bottom:12px;line-height:1.3;}
+.ob-desc{font-size:14px;color:var(--text-muted);line-height:1.7;max-width:280px;}
+.ob-dots{display:flex;gap:8px;margin-top:40px;}
+.ob-dot{width:8px;height:8px;border-radius:4px;background:var(--border);transition:all .3s ease;}
+.ob-dot.active{width:24px;background:var(--green);}
+.ob-btn{margin-top:28px;padding:14px 48px;border:none;border-radius:28px;background:var(--navy);color:var(--white);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:all .25s ease;}
+.ob-btn:hover{background:var(--navy-mid);}
+.ob-skip{margin-top:16px;background:none;border:none;color:var(--text-muted);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;}
+
+/* ===== SECTION LABEL ===== */
+.slbl{font-size:13px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin:28px 0 14px 0;display:flex;align-items:center;gap:8px;}
+.slbl::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* ===== HOME ===== */
+#screen-home{padding:8px 20px 100px;}
+.h-greet{font-size:13px;color:var(--text-muted);font-weight:500;}
+.h-name{font-family:'DM Serif Display',serif;font-size:28px;color:var(--navy);line-height:1.2;margin-top:2px;}
+.pf-card{background:var(--card);border-radius:var(--radius);padding:16px;margin-top:16px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:14px;border:1px solid rgba(232,224,212,0.6);}
+.pf-avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2.5px solid var(--green);}
+.pf-info{flex:1;min-width:0;}
+.pf-nr{display:flex;align-items:center;gap:8px;}
+.pf-name{font-size:15px;font-weight:700;color:var(--navy);}
+.pf-region{font-size:11px;font-weight:600;color:var(--blue);background:var(--blue-light);padding:2px 8px;border-radius:10px;}
+.pf-stats{display:flex;gap:16px;margin-top:6px;}
+.pf-st{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-muted);}
+.pf-st i{font-size:13px;}
+.pf-st .v{font-weight:700;color:var(--text);}
+.streak-fire{color:#E8833A !important;}
+.badges-row{display:flex;gap:10px;margin-top:16px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
+.badges-row::-webkit-scrollbar{display:none;}
+.badge-i{flex-shrink:0;width:64px;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.badge-ic{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.badge-ic.gb{background:linear-gradient(135deg,#FFF6DC,#F5E6B8);color:var(--gold);border:2px solid var(--gold);}
+.badge-ic.gnb{background:var(--green-light);color:var(--green-dark);border:2px solid var(--green);}
+.badge-ic.bb{background:var(--blue-light);color:var(--blue);border:2px solid var(--blue);}
+.badge-ic.lk{background:var(--card-alt);color:var(--border);border:2px solid var(--border);}
+.badge-lb{font-size:10px;color:var(--text-muted);font-weight:500;text-align:center;line-height:1.2;}
+.dp-row{background:var(--card);border-radius:var(--radius);padding:16px;margin-top:16px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow-sm);border:1px solid rgba(232,224,212,0.6);}
+.dp-ring-w{position:relative;width:64px;height:64px;flex-shrink:0;}
+.dp-ring-w svg{transform:rotate(-90deg);}
+.dp-ring-bg{fill:none;stroke:var(--card-alt);stroke-width:6;}
+.dp-ring-fg{fill:none;stroke:var(--green);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset 1s ease;}
+.dp-ring-t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--green-dark);}
+.dp-info{flex:1;}
+.dp-info h4{font-size:14px;font-weight:700;color:var(--navy);}
+.dp-info p{font-size:12px;color:var(--text-muted);margin-top:2px;}
+.dp-xp{font-size:12px;font-weight:700;color:var(--gold);background:var(--gold-light);padding:4px 10px;border-radius:12px;}
+
+/* Reels */
+.reels-sc{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;margin:0 -20px;padding-left:20px;padding-right:20px;scroll-snap-type:x mandatory;}
+.reels-sc::-webkit-scrollbar{display:none;}
+.reel-c{flex-shrink:0;width:140px;scroll-snap-align:start;border-radius:var(--radius-sm);overflow:hidden;box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .25s ease;position:relative;}
+.reel-c:active{transform:scale(0.97);}
+.reel-th{width:100%;height:200px;object-fit:cover;background:var(--card-alt);display:block;}
+.reel-ov{position:absolute;bottom:0;left:0;right:0;padding:10px;background:linear-gradient(transparent,rgba(26,39,68,0.85));}
+.reel-tag{font-size:9px;font-weight:700;color:var(--white);background:rgba(255,255,255,0.2);backdrop-filter:blur(8px);padding:2px 7px;border-radius:6px;display:inline-block;margin-bottom:4px;}
+.reel-tt{font-size:11px;font-weight:600;color:var(--white);line-height:1.3;}
+.reel-dur{position:absolute;top:8px;right:8px;font-size:10px;font-weight:600;color:var(--white);background:rgba(0,0,0,0.45);backdrop-filter:blur(4px);padding:2px 6px;border-radius:6px;}
+
+/* Quiz cards */
+.qz-card{background:linear-gradient(135deg,var(--green-light),#D0E8D3);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .2s ease;border:1px solid rgba(94,154,100,0.15);}
+.qz-card:active{transform:scale(0.98);}
+.qz-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.qz-ic{width:40px;height:40px;border-radius:12px;background:var(--white);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--green-dark);}
+.qz-head div h4{font-size:14px;font-weight:700;color:var(--green-dark);}
+.qz-head div p{font-size:11px;color:var(--green);}
+.qz-xp{margin-left:auto;font-size:11px;font-weight:700;color:var(--gold);background:var(--gold-light);padding:3px 10px;border-radius:10px;}
+.qz-prev{background:rgba(255,255,255,0.6);border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;}
+.qz-opt-pv{flex:1;padding:10px;border-radius:8px;background:var(--white);text-align:center;font-size:12px;font-weight:600;color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,0.05);}
+.qz-vs{font-size:10px;font-weight:800;color:var(--text-muted);}
+
+/* Continue */
+.ct-card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm);border:1px solid rgba(232,224,212,0.6);cursor:pointer;transition:transform .2s ease;}
+.ct-card:active{transform:scale(0.98);}
+.ct-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.ct-th{width:48px;height:48px;border-radius:12px;object-fit:cover;background:var(--card-alt);}
+.ct-head div{flex:1;min-width:0;}
+.ct-head h4{font-size:14px;font-weight:700;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ct-head p{font-size:11px;color:var(--text-muted);margin-top:2px;}
+.ct-bar{height:6px;background:var(--card-alt);border-radius:3px;overflow:hidden;}
+.ct-bar-f{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--green-dark));transition:width 1s ease;}
+.ct-meta{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--text-muted);}
+
+/* Achievement */
+.ach-card{background:linear-gradient(135deg,var(--navy),var(--navy-mid));border-radius:var(--radius);padding:18px;color:var(--white);box-shadow:var(--shadow-md);position:relative;overflow:hidden;}
+.ach-card::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.04);}
+.ach-card h4{font-size:14px;font-weight:600;opacity:0.8;margin-bottom:14px;}
+.ach-grid{display:flex;gap:12px;}
+.ach-item{flex:1;background:rgba(255,255,255,0.08);border-radius:12px;padding:12px;text-align:center;border:1px solid rgba(255,255,255,0.06);}
+.ach-item .num{font-size:22px;font-weight:800;color:var(--gold);}
+.ach-item .lbl{font-size:10px;opacity:0.6;margin-top:2px;font-weight:500;}
+.ach-item .chg{font-size:10px;margin-top:4px;font-weight:600;}
+.ach-item .chg.up{color:#6FCF7C;}
+
+/* ===== LEARN (Gamified) ===== */
+#screen-learn{padding:0 0 100px 0;}
+.ln-top{padding:8px 20px 0;position:sticky;top:0;z-index:20;background:linear-gradient(to bottom,var(--bg) 80%,transparent);padding-bottom:16px;}
+.ln-top h1{font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy);}
+.ln-top p{font-size:13px;color:var(--text-muted);margin-top:2px;}
+.ln-stats{display:flex;gap:10px;padding:0 20px;margin-top:14px;}
+.ls-c{flex:1;background:var(--card);border-radius:var(--radius-sm);padding:12px 10px;text-align:center;box-shadow:var(--shadow-sm);border:1px solid rgba(232,224,212,0.6);}
+.ls-c .n{font-size:20px;font-weight:800;color:var(--navy);}
+.ls-c .l{font-size:10px;color:var(--text-muted);margin-top:2px;font-weight:500;}
+.cat-chips{display:flex;gap:8px;overflow-x:auto;padding:12px 20px 8px;scrollbar-width:none;}
+.cat-chips::-webkit-scrollbar{display:none;}
+.cat-chip{flex-shrink:0;padding:8px 16px;border-radius:20px;font-size:12px;font-weight:600;border:1.5px solid var(--border);background:var(--white);color:var(--text-muted);cursor:pointer;transition:all .2s ease;}
+.cat-chip.active{background:var(--green);color:var(--white);border-color:var(--green);}
+
+.journey-map{position:relative;padding:20px 20px 40px;min-height:1400px;}
+.journey-svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.j-node{position:absolute;z-index:5;cursor:pointer;transition:transform .25s ease;}
+.j-node:active{transform:scale(0.95);}
+.j-circle{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;font-size:18px;transition:all .3s ease;}
+.j-circle.done{background:linear-gradient(135deg,var(--green),var(--green-dark));color:var(--white);box-shadow:0 4px 16px var(--green-glow);}
+.j-circle.current{background:var(--white);color:var(--green);border:3px solid var(--green);box-shadow:0 0 0 6px rgba(94,154,100,0.15),0 4px 16px var(--green-glow);animation:nodePulse 2.5s ease-in-out infinite;}
+.j-circle.locked{background:var(--card-alt);color:var(--border);border:2px solid var(--border);}
+@keyframes nodePulse{0%,100%{box-shadow:0 0 0 6px rgba(94,154,100,0.15),0 4px 16px var(--green-glow);}50%{box-shadow:0 0 0 12px rgba(94,154,100,0.05),0 4px 20px var(--green-glow);}}
+.j-info{position:absolute;background:var(--card);border-radius:var(--radius-sm);padding:12px 14px;box-shadow:var(--shadow-md);border:1px solid rgba(232,224,212,0.6);width:200px;transition:all .3s ease;}
+.j-info.lk-info{opacity:0.45;filter:grayscale(0.3);}
+.j-info.cur-info{border-color:var(--green);box-shadow:0 4px 20px var(--green-glow),var(--shadow-md);}
+.j-info-left{left:64px;top:50%;transform:translateY(-50%);}
+.j-info-right{right:64px;top:50%;transform:translateY(-50%);}
+.j-cat{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;padding:2px 8px;border-radius:5px;display:inline-block;margin-bottom:6px;}
+.j-cat.c-pk{background:var(--green-light);color:var(--green-dark);}
+.j-cat.c-st{background:var(--blue-light);color:var(--blue);}
+.j-cat.c-cp{background:var(--gold-light);color:var(--gold);}
+.j-cat.c-mc{background:#F0E6F6;color:var(--purple);}
+.j-cat.c-ps{background:#FDE8E8;color:var(--red);}
+.j-cat.c-oh{background:#E8F0FE;color:#4A7ABF;}
+.j-cat.c-se{background:#E8F5E9;color:#4A8C5C;}
+.j-info h4{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px;line-height:1.3;}
+.j-meta{display:flex;gap:10px;font-size:10px;color:var(--text-muted);margin-bottom:6px;}
+.j-meta span{display:flex;align-items:center;gap:3px;}
+.j-meta .xp{color:var(--gold);font-weight:700;}
+.j-prog{height:4px;background:var(--card-alt);border-radius:2px;overflow:hidden;}
+.j-prog-f{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--green),var(--green-dark));transition:width 1s ease;}
+.j-prog-t{font-size:9px;color:var(--text-muted);margin-top:3px;text-align:right;}
+.character{position:absolute;z-index:10;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.15));}
+.char-bounce{animation:charBounce 1.5s ease-in-out infinite;}
+@keyframes charBounce{0%,100%{transform:translateY(0);}30%{transform:translateY(-8px);}60%{transform:translateY(-3px);}}
+.treasure{position:absolute;z-index:6;cursor:pointer;transition:all .3s ease;}
+.treasure:active{transform:scale(0.92);}
+.treasure-glow{position:absolute;inset:-12px;border-radius:50%;background:radial-gradient(circle,var(--gold-glow) 0%,transparent 70%);animation:trGlow 2s ease-in-out infinite;}
+@keyframes trGlow{0%,100%{opacity:0.5;transform:scale(1);}50%{opacity:1;transform:scale(1.1);}}
+.treasure.lk-tr{opacity:0.3;filter:grayscale(0.6);}
+.treasure.lk-tr .treasure-glow{display:none;}
+.arrow-ind{position:absolute;z-index:8;pointer-events:none;animation:arrBounce 1s ease-in-out infinite;}
+@keyframes arrBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+.milestone-banner{position:absolute;left:50%;transform:translateX(-50%);z-index:7;background:linear-gradient(135deg,var(--gold-light),#F5E6B8);border:1.5px solid var(--gold);border-radius:20px;padding:8px 20px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 12px var(--gold-glow);white-space:nowrap;}
+.milestone-banner i{color:var(--gold);font-size:14px;}
+.milestone-banner span{font-size:11px;font-weight:700;color:var(--gold);}
+.deco-star{position:absolute;z-index:1;pointer-events:none;color:var(--gold);animation:twinkle 3s ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:0.15;transform:scale(0.8);}50%{opacity:0.4;transform:scale(1.1);}}
+
+/* ===== CATALOG ===== */
+#screen-catalog{padding:8px 20px 100px;}
+.ctlg-h h1{font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy);}
+.search-bar{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:28px;padding:12px 16px;margin-bottom:14px;border:1.5px solid var(--border);transition:border-color .2s ease;}
+.search-bar:focus-within{border-color:var(--green);}
+.search-bar i{color:var(--text-muted);font-size:15px;}
+.search-bar input{flex:1;border:none;outline:none;background:transparent;font-family:inherit;font-size:14px;color:var(--text);}
+.search-bar input::placeholder{color:var(--text-muted);}
+.filter-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none;margin-bottom:16px;}
+.filter-chips::-webkit-scrollbar{display:none;}
+.filter-chip{flex-shrink:0;padding:7px 14px;border-radius:18px;font-size:12px;font-weight:600;border:1.5px solid var(--border);background:var(--white);color:var(--text-muted);cursor:pointer;transition:all .2s ease;}
+.filter-chip.active{background:var(--navy);color:var(--white);border-color:var(--navy);}
+.prod-card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid rgba(232,224,212,0.6);margin-bottom:16px;cursor:pointer;transition:transform .2s ease;}
+.prod-card:active{transform:scale(0.98);}
+.prod-img{width:100%;height:180px;object-fit:cover;background:var(--card-alt);display:block;position:relative;}
+.prod-img-ov{position:absolute;top:10px;right:10px;}
+.prod-tier{font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px;backdrop-filter:blur(8px);}
+.prod-tier.tp{background:rgba(196,154,42,0.9);color:var(--white);}
+.prod-tier.tm{background:rgba(107,165,196,0.9);color:var(--white);}
+.prod-tier.tv{background:rgba(94,154,100,0.9);color:var(--white);}
+.prod-body{padding:16px;}
+.prod-name{font-size:16px;font-weight:700;color:var(--navy);}
+.prod-price{font-size:11px;color:var(--text-muted);margin-top:2px;}
+.firmness{margin-top:12px;display:flex;align-items:center;gap:8px;}
+.firmness-lbl{font-size:10px;font-weight:600;color:var(--text-muted);width:46px;}
+.firmness-bar{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--green),var(--gold),#C05050);position:relative;}
+.firmness-marker{position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;background:var(--white);border:2.5px solid var(--navy);transform:translateX(-50%);box-shadow:var(--shadow-sm);}
+.firmness-ends{display:flex;justify-content:space-between;width:100%;margin-top:2px;}
+.firmness-ends span{font-size:9px;color:var(--text-muted);}
+.prod-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.prod-tag{font-size:10px;font-weight:600;padding:3px 9px;border-radius:6px;background:var(--card-alt);color:var(--navy-light);}
+.prod-accordion{margin-top:12px;border-top:1px solid var(--border);padding-top:12px;}
+.acc-item{border-bottom:1px solid var(--border);}
+.acc-item:last-child{border-bottom:none;}
+.acc-trigger{width:100%;padding:10px 0;background:none;border:none;display:flex;align-items:center;justify-content:space-between;font-family:inherit;font-size:13px;font-weight:600;color:var(--navy);cursor:pointer;}
+.acc-trigger i{font-size:11px;color:var(--text-muted);transition:transform .2s ease;}
+.acc-trigger.open i{transform:rotate(180deg);}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.acc-body.open{max-height:200px;}
+.acc-inner{padding:0 0 10px 0;font-size:12px;color:var(--text-muted);line-height:1.7;}
+
+/* ===== REELS ===== */
+#screen-reels{padding:0;overflow:hidden;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;}
+#screen-reels.active{overflow-y:auto;overflow-x:hidden;}
+.reel-slide{position:relative;width:100%;height:100%;scroll-snap-align:start;flex-shrink:0;overflow:hidden;background:var(--navy);}
+.reel-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(0.65);}
+.reel-gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.15) 40%,rgba(0,0,0,0.05) 60%,rgba(0,0,0,0.2) 100%);}
+.reel-top-bar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;}
+.reel-top-left{display:flex;align-items:center;gap:10px;}
+.reel-create-btn{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--white);background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--white);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s ease;}
+.reel-create-btn:hover{background:var(--green);border-color:var(--green);transform:scale(1.08);}
+.reel-create-btn:active{transform:scale(0.95);}
+.reel-top-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--white);text-shadow:0 2px 8px rgba(0,0,0,0.3);}
+.reel-sound-icon{width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,0.4);background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:14px;cursor:pointer;transition:all .2s ease;}
+.reel-sound-icon:hover{background:rgba(255,255,255,0.25);}
+.reel-right-actions{position:absolute;right:12px;bottom:100px;z-index:20;display:flex;flex-direction:column;align-items:center;gap:20px;}
+.reel-action{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s ease;}
+.reel-action:active{transform:scale(0.9);}
+.reel-action-icon{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--white);transition:all .25s ease;text-shadow:0 2px 6px rgba(0,0,0,0.3);}
+.reel-action-icon.liked-icon{color:var(--red);animation:likePop .4s cubic-bezier(.17,.89,.32,1.49);}
+@keyframes likePop{0%{transform:scale(1);}50%{transform:scale(1.35);}100%{transform:scale(1);}}
+.reel-action-label{font-size:11px;font-weight:600;color:rgba(255,255,255,0.9);text-shadow:0 1px 4px rgba(0,0,0,0.4);}
+.reel-bottom{position:absolute;bottom:0;left:0;right:80px;z-index:20;padding:0 16px 24px;}
+.reel-user-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.reel-user-av{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2.5px solid var(--white);box-shadow:0 2px 8px rgba(0,0,0,0.3);}
+.reel-user-info{flex:1;min-width:0;}
+.reel-user-name{font-size:14px;font-weight:700;color:var(--white);text-shadow:0 1px 4px rgba(0,0,0,0.3);display:flex;align-items:center;gap:6px;}
+.reel-user-name .verified{font-size:11px;color:var(--gold);}
+.reel-user-region{font-size:11px;color:rgba(255,255,255,0.75);font-weight:500;}
+.reel-follow-btn{padding:5px 14px;border-radius:16px;border:1.5px solid var(--white);background:transparent;color:var(--white);font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s ease;}
+.reel-follow-btn:hover{background:var(--white);color:var(--navy);}
+.reel-follow-btn.following{background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.7);}
+.reel-caption{font-size:13px;color:var(--white);line-height:1.5;text-shadow:0 1px 4px rgba(0,0,0,0.3);margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.reel-caption .reel-hashtag{color:var(--gold);font-weight:600;}
+.reel-music{display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,0.8);font-weight:500;}
+.reel-music i{font-size:12px;}
+.reel-music span{overflow:hidden;white-space:nowrap;max-width:180px;animation:musicScroll 8s linear infinite;}
+@keyframes musicScroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.reel-progress{position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,0.2);z-index:25;}
+.reel-progress-bar{height:100%;background:var(--white);width:0;animation:reelProgress 15s linear forwards;}
+@keyframes reelProgress{0%{width:0;}100%{width:100%;}}
+
+/* Create Reel Modal */
+.create-reel-area{width:100%;aspect-ratio:9/16;max-height:50vh;background:var(--navy);border-radius:var(--radius-sm);overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:16px;border:2px dashed var(--border);}
+.create-reel-area .upload-prompt{text-align:center;color:var(--text-muted);}
+.create-reel-area .upload-prompt i{font-size:40px;display:block;margin-bottom:10px;color:var(--green);}
+.create-reel-area .upload-prompt h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.create-reel-area .upload-prompt p{font-size:12px;}
+.create-reel-capture{display:flex;gap:12px;justify-content:center;margin-bottom:20px;}
+.create-reel-btn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 20px;border-radius:16px;border:1.5px solid var(--border);background:var(--card);cursor:pointer;transition:all .2s ease;font-family:inherit;}
+.create-reel-btn:hover{border-color:var(--green);background:var(--green-light);}
+.create-reel-btn i{font-size:22px;color:var(--green-dark);}
+.create-reel-btn span{font-size:11px;font-weight:600;color:var(--navy);}
+.reel-desc-input{width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid var(--border);font-family:inherit;font-size:13px;color:var(--text);background:var(--white);outline:none;resize:none;height:80px;transition:border-color .2s ease;}
+.reel-desc-input:focus{border-color:var(--green);}
+.reel-desc-input::placeholder{color:var(--text-muted);}
+.reel-publish-btn{width:100%;margin-top:14px;padding:14px;border:none;border-radius:28px;background:linear-gradient(135deg,var(--green),var(--green-dark));color:var(--white);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:all .25s ease;box-shadow:0 4px 16px rgba(61,107,66,0.3);}
+.reel-publish-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(61,107,66,0.4);}
+.reel-publish-btn:active{transform:scale(0.98);}
+
+/* Share modal */
+.share-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0;}
+.share-opt{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:transform .2s ease;}
+.share-opt:active{transform:scale(0.92);}
+.share-opt-icon{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--white);}
+.share-opt-icon.whatsapp{background:#25D366;}
+.share-opt-icon.telegram{background:#0088CC;}
+.share-opt-icon.instagram{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);}
+.share-opt-icon.copy{background:var(--navy);}
+.share-opt-icon.more{background:var(--text-muted);}
+.share-opt span{font-size:10px;font-weight:600;color:var(--text-muted);text-align:center;}
+
+/* ===== LEADERBOARD ===== */
+#screen-leaderboard{padding:8px 20px 100px;}
+.lb-h h1{font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy);}
+.lb-tabs{display:flex;gap:4px;background:var(--card-alt);border-radius:12px;padding:3px;margin:16px 0 20px;}
+.lb-tab{flex:1;padding:10px 0;border-radius:10px;border:none;font-family:inherit;font-size:12px;font-weight:600;color:var(--text-muted);background:transparent;cursor:pointer;transition:all .2s ease;}
+.lb-tab.active{background:var(--white);color:var(--navy);box-shadow:var(--shadow-sm);}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin-bottom:24px;padding:0 8px;}
+.podium-item{display:flex;flex-direction:column;align-items:center;flex:1;max-width:120px;}
+.podium-av{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid var(--border);margin-bottom:6px;}
+.podium-item.first .podium-av{border-color:var(--gold);width:64px;height:64px;}
+.podium-item.second .podium-av{border-color:#A8B4C4;}
+.podium-item.third .podium-av{border-color:#C49A6A;}
+.podium-nm{font-size:12px;font-weight:700;color:var(--navy);text-align:center;}
+.podium-xp{font-size:10px;color:var(--text-muted);font-weight:600;}
+.podium-bar{width:100%;margin-top:8px;border-radius:12px 12px 0 0;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:rgba(255,255,255,0.8);}
+.podium-item.first .podium-bar{height:100px;background:linear-gradient(to top,var(--gold),#D4AA3A);}
+.podium-item.second .podium-bar{height:72px;background:linear-gradient(to top,#8A96A8,#A8B4C4);}
+.podium-item.third .podium-bar{height:56px;background:linear-gradient(to top,#A8845A,#C49A6A);}
+.podium-rk{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;margin-bottom:4px;}
+.podium-item.first .podium-rk{background:var(--gold);color:var(--white);}
+.podium-item.second .podium-rk{background:#A8B4C4;color:var(--white);}
+.podium-item.third .podium-rk{background:#C49A6A;color:var(--white);}
+.your-pos{background:linear-gradient(135deg,var(--green-light),#D0E8D3);border-radius:var(--radius);padding:16px;margin-bottom:16px;border:1.5px solid rgba(94,154,100,0.2);}
+.yp-hd{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.yp-rk{width:36px;height:36px;border-radius:50%;background:var(--green);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;}
+.yp-info{flex:1;}
+.yp-info h4{font-size:14px;font-weight:700;color:var(--green-dark);}
+.yp-info p{font-size:11px;color:var(--green);}
+.yp-xp{font-size:14px;font-weight:800;color:var(--green-dark);}
+.nr{background:rgba(255,255,255,0.6);border-radius:8px;padding:10px;}
+.nr-top{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:var(--green-dark);margin-bottom:6px;}
+.nr-bar{height:6px;background:rgba(255,255,255,0.8);border-radius:3px;overflow:hidden;}
+.nr-fill{height:100%;border-radius:3px;background:var(--green);transition:width .8s ease;}
+.rank-list{display:flex;flex-direction:column;gap:8px;}
+.rank-item{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:var(--radius-sm);padding:12px 14px;box-shadow:var(--shadow-sm);border:1px solid rgba(232,224,212,0.6);}
+.rank-num{width:28px;font-size:14px;font-weight:800;color:var(--text-muted);text-align:center;}
+.rank-av{width:38px;height:38px;border-radius:50%;object-fit:cover;}
+.rank-info{flex:1;min-width:0;}
+.rank-nm{font-size:13px;font-weight:700;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rank-rg{font-size:10px;color:var(--text-muted);font-weight:500;}
+.rank-xp{font-size:13px;font-weight:700;color:var(--navy);}
+.rank-chg{font-size:11px;font-weight:700;width:20px;text-align:center;}
+.rank-chg.up{color:#6FCF7C;}
+.rank-chg.dn{color:var(--red);}
+
+/* ===== MODALS ===== */
+.modal-ov{position:absolute;inset:0;z-index:250;background:rgba(26,39,68,0.5);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s ease;display:flex;align-items:flex-end;justify-content:center;}
+.modal-ov.open{opacity:1;pointer-events:auto;}
+.modal-sheet{width:100%;max-height:85%;background:var(--bg);border-radius:24px 24px 0 0;transform:translateY(100%);transition:transform .35s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;overflow:hidden;}
+.modal-ov.open .modal-sheet{transform:translateY(0);}
+.modal-handle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:10px auto 6px;flex-shrink:0;}
+.modal-hdr{padding:8px 20px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);flex-shrink:0;}
+.modal-hdr h3{font-size:17px;font-weight:700;color:var(--navy);}
+.modal-cls{width:32px;height:32px;border-radius:50%;border:none;background:var(--card-alt);color:var(--text-muted);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.modal-body{flex:1;overflow-y:auto;padding:20px;scrollbar-width:none;}
+.modal-body::-webkit-scrollbar{display:none;}
+.vid-area{width:100%;aspect-ratio:16/9;background:var(--navy);border-radius:var(--radius-sm);overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:16px;}
+.vid-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.15);cursor:pointer;transition:background .2s ease;}
+.vid-play:hover{background:rgba(0,0,0,0.25);}
+.vid-play i{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,0.95);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:22px;padding-left:3px;box-shadow:0 4px 16px rgba(0,0,0,0.2);}
+.pl-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--card);cursor:pointer;transition:background .2s ease;border:1.5px solid transparent;margin-bottom:8px;}
+.pl-item.act{background:var(--green-light);border-color:var(--green);}
+.pl-num{width:28px;height:28px;border-radius:50%;background:var(--card-alt);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--text-muted);}
+.pl-item.act .pl-num{background:var(--green);color:var(--white);}
+.pl-info{flex:1;min-width:0;}
+.pl-info h5{font-size:13px;font-weight:600;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pl-info p{font-size:11px;color:var(--text-muted);}
+.pl-dur{font-size:11px;color:var(--text-muted);font-weight:600;}
+.ref-card{background:var(--card);border-radius:var(--radius-sm);padding:12px 14px;border:1px solid rgba(232,224,212,0.6);margin-bottom:8px;}
+.ref-card h5{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.ref-card p{font-size:11px;color:var(--text-muted);line-height:1.5;}
+.jhapki-inline{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--green-light),#D0E8D3);border:1.5px solid var(--green);border-radius:28px;padding:10px 16px;margin-top:12px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;color:var(--green-dark);transition:all .2s ease;width:100%;justify-content:center;}
+.jhapki-inline:hover{background:var(--green);color:var(--white);}
+
+/* Quiz modal */
+.qz-q{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:18px;line-height:1.4;}
+.qz-opts{display:flex;flex-direction:column;gap:10px;}
+.qz-op{padding:14px 16px;border-radius:var(--radius-sm);border:2px solid var(--border);background:var(--white);font-family:inherit;font-size:14px;font-weight:500;color:var(--navy);cursor:pointer;transition:all .2s ease;text-align:left;}
+.qz-op:hover{border-color:var(--green);background:var(--green-light);}
+.qz-op.correct{border-color:var(--green);background:var(--green-light);color:var(--green-dark);}
+.qz-op.wrong{border-color:var(--red);background:#FDE8E8;color:var(--red);}
+.qz-op.disabled{pointer-events:none;}
+.qz-result{text-align:center;padding:20px 0;}
+.qz-result h3{font-size:20px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.qz-result p{font-size:14px;color:var(--text-muted);}
+.qz-xpr{display:inline-flex;align-items:center;gap:6px;background:var(--gold-light);padding:8px 20px;border-radius:20px;margin-top:12px;font-size:16px;font-weight:800;color:var(--gold);}
+.qz-cont{margin-top:20px;padding:14px 40px;border:none;border-radius:28px;background:var(--navy);color:var(--white);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;}
+
+/* Chat */
+.chat-msgs{display:flex;flex-direction:column;gap:12px;min-height:200px;}
+.chat-msg{display:flex;gap:8px;max-width:88%;}
+.chat-msg.bot{align-self:flex-start;}
+.chat-msg.user{align-self:flex-end;flex-direction:row-reverse;}
+.chat-av-sm{width:28px;height:28px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--green),var(--green-dark));display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--white);}
+.chat-bub{padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.5;}
+.chat-msg.bot .chat-bub{background:var(--card);color:var(--navy);border-bottom-left-radius:4px;}
+.chat-msg.user .chat-bub{background:var(--navy);color:var(--white);border-bottom-right-radius:4px;}
+.chat-inp-w{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);}
+.chat-inp{flex:1;padding:10px 14px;border-radius:20px;border:1.5px solid var(--border);font-family:inherit;font-size:13px;color:var(--text);background:var(--white);outline:none;transition:border-color .2s ease;}
+.chat-inp:focus{border-color:var(--green);}
+.chat-send{width:40px;height:40px;border-radius:50%;border:none;background:var(--green);color:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .2s ease;}
+.chat-send:hover{background:var(--green-dark);}
+
+/* ===== ANIM ===== */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.ain{animation:fadeInUp .5s ease both;}
+.ad1{animation-delay:.05s;}.ad2{animation-delay:.1s;}.ad3{animation-delay:.15s;}.ad4{animation-delay:.2s;}.ad5{animation-delay:.25s;}.ad6{animation-delay:.3s;}.ad7{animation-delay:.35s;}.ad8{animation-delay:.4s;}
+
+@media(max-width:430px){
+  body{background:var(--bg);align-items:stretch;justify-content:stretch;}
+  body::before,body::after{display:none;}
+  #phone{width:100%;height:100vh;height:100dvh;border-radius:0;border:none;box-shadow:none;}
+  #phone::before{display:none;}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}}
+</style>
+</head>
+<body>
+<div id="phone">
+  <div id="status-bar"><span>9:41</span><span class="ns"></span><span><i class="fas fa-signal" style="font-size:11px;margin-right:4px;"></i><i class="fas fa-wifi" style="font-size:11px;margin-right:4px;"></i><i class="fas fa-battery-full" style="font-size:13px;"></i></span></div>
+
+  <!-- ONBOARDING -->
+  <div id="onboarding">
+    <div class="ob-slide" id="ob0">
+      <div class="ob-icon i1"><i class="fas fa-graduation-cap"></i></div>
+      <h2 class="ob-title">Welcome to Sleepwell Academy</h2>
+      <p class="ob-desc">Your personalized learning platform to master mattress expertise and elevate every customer conversation.</p>
+      <div class="ob-dots"><div class="ob-dot active"></div><div class="ob-dot"></div><div class="ob-dot"></div></div>
+      <button class="ob-btn" onclick="nextOb()">Continue</button>
+      <button class="ob-skip" onclick="skipOb()">Skip</button>
+    </div>
+    <div class="ob-slide hid" id="ob1">
+      <div class="ob-icon i2"><i class="fas fa-route"></i></div>
+      <h2 class="ob-title">Learn at Your Pace</h2>
+      <p class="ob-desc">Bite-sized modules, quick quizzes, and real sales scenarios. Just 2-3 minutes a day to stay ahead.</p>
+      <div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot active"></div><div class="ob-dot"></div></div>
+      <button class="ob-btn" onclick="nextOb()">Continue</button>
+      <button class="ob-skip" onclick="skipOb()">Skip</button>
+    </div>
+    <div class="ob-slide hid" id="ob2">
+      <div class="ob-icon i3"><i class="fas fa-trophy"></i></div>
+      <h2 class="ob-title">Grow Together</h2>
+      <p class="ob-desc">Share your wins with fellow champions, watch reels from top sellers, and climb the leaderboard as a Sleepwell Champion.</p>
+      <div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot active"></div></div>
+      <button class="ob-btn" onclick="skipOb()">Get Started</button>
+    </div>
+  </div>
+
+  <div id="screens">
+
+    <!-- ========== HOME ========== -->
+    <div id="screen-home" class="screen active">
+      <div class="ain"><p class="h-greet">Good Morning</p><h1 class="h-name">Rise & Shine, Champion</h1></div>
+      <div class="pf-card ain ad1">
+        <img class="pf-avatar" src="https://picsum.photos/seed/priya42/104/104.jpg" alt="Profile">
+        <div class="pf-info">
+          <div class="pf-nr"><span class="pf-name">Priya Sharma</span><span class="pf-region">North Delhi</span></div>
+          <div class="pf-stats">
+            <span class="pf-st"><i class="fas fa-fire streak-fire"></i><span class="v">14</span> day streak</span>
+            <span class="pf-st"><i class="fas fa-star" style="color:var(--gold);"></i><span class="v">2,480</span> XP</span>
+          </div>
+        </div>
+      </div>
+      <!-- <div class="badges-row ain ad2">
+        <div class="badge-i"><div class="badge-ic gb"><i class="fas fa-crown"></i></div><span class="badge-lb">Top Seller</span></div>
+        <div class="badge-i"><div class="badge-ic gnb"><i class="fas fa-book-open"></i></div><span class="badge-lb">Quick Learner</span></div>
+        <div class="badge-i"><div class="badge-ic bb"><i class="fas fa-handshake"></i></div><span class="badge-lb">People First</span></div>
+        <div class="badge-i"><div class="badge-ic lk"><i class="fas fa-lock"></i></div><span class="badge-lb">Locked</span></div>
+        <div class="badge-i"><div class="badge-ic lk"><i class="fas fa-lock"></i></div><span class="badge-lb">Locked</span></div>
+      </div> -->
+      <div class="dp-row ain ad3">
+        <div class="dp-ring-w"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="dp-ring-bg" cx="32" cy="32" r="27"/><circle class="dp-ring-fg" cx="32" cy="32" r="27" stroke-dasharray="169.65" stroke-dashoffset="50.9"/></svg><div class="dp-ring-t">70%</div></div>
+        <div class="dp-info"><h4>Daily Learning Goal</h4><p>2 of 3 modules completed today</p></div>
+        <span class="dp-xp">+120 XP</span>
+      </div>
+
+      <div class="slbl ain ad4">Today's Recommendation</div>
+      <div class="reels-sc ain ad4">
+        <div class="reel-c" onclick="openVidModal('When Customer Says Too Expensive','Objection Handling')">
+          <img class="reel-th" src="https://z-cdn-media.chatglm.cn/files/4344ec7b-74a7-4f0f-a203-e6e059a859a6.png?auth_key=1879864095-9ea4f01a78cb4166bc6dfff4cb5f4334-0-f454127f26303482a231fecfa6073f76" alt="Pressure relief">
+          <span class="reel-dur">2:15</span>
+          <div class="reel-ov"><span class="reel-tag">Objection Handling</span><span class="reel-tt">When Customer Says "Too Expensive"</span></div>
+        </div>
+        <div class="reel-c" onclick="openVidModal('The 3-Question Discovery','Sales Tip')">
+          <img class="reel-th" src="https://z-cdn-media.chatglm.cn/files/670bbb48-c0e4-4102-949c-5fbe731c7def.png?auth_key=1879864095-a7694e13d11842d6b85c3dc650722acc-0-18e12ec644e91a8317f39db79890de66" alt="Bedroom scene">
+          <span class="reel-dur">1:48</span>
+          <div class="reel-ov"><span class="reel-tag">Sales Tip</span><span class="reel-tt">The 3-Question Mattress Discovery</span></div>
+        </div>
+        <div class="reel-c" onclick="openVidModal('Activa vs Ortho Comparison','Comparison')">
+          <img class="reel-th" src="https://z-cdn-media.chatglm.cn/files/93bf4ec7d-a341-49fc-9acb-288a4ac04a36.png?auth_key=1879864095-050db3a462e74ecb9755c0051f856814-0-76be50c1add3f07909cfbbcfa30f9ac3" alt="Mattress detail">
+          <span class="reel-dur">2:30</span>
+          <div class="reel-ov"><span class="reel-tag">Comparison</span><span class="reel-tt">Activa vs Ortho: Which to Recommend?</span></div>
+        </div>
+        <div class="reel-c" onclick="openVidModal('Reading Customer Body Language','Psychology')">
+          <img class="reel-th" src="https://z-cdn-media.chatglm.cn/files/4344ec7b-74a7-4f0f-a203-e6e059a859a6.png?auth_key=1879864095-9ea4f01a78cb4166bc6dfff4cb5f4334-0-f454127f26303482a231fecfa6073f76" alt="Customer scene">
+          <span class="reel-dur">1:55</span>
+          <div class="reel-ov"><span class="reel-tag">Psychology</span><span class="reel-tt">Reading Customer Body Language</span></div>
+        </div>
+      </div>
+
+      <div class="slbl ain ad5">Play & Learn</div>
+      <div class="qz-card ain ad5" onclick="openQuizModal()">
+        <div class="qz-head"><div class="qz-ic"><i class="fas fa-arrows-left-right"></i></div><div><h4>Match the Mattress</h4><p>Match customer needs to the right product</p></div><span class="qz-xp">+50 XP</span></div>
+        <div class="qz-prev"><div class="qz-opt-pv">Back Pain</div><span class="qz-vs">VS</span><div class="qz-opt-pv">?</div></div>
+      </div>
+      <div style="height:10px;"></div>
+      <div class="qz-card ain ad6" style="background:linear-gradient(135deg,var(--blue-light),#C8DFF0);border-color:rgba(107,165,196,0.15);" onclick="openQuizModal()">
+        <div class="qz-head"><div class="qz-ic" style="color:var(--blue);"><i class="fas fa-bolt"></i></div><div><h4 style="color:#3A7DA0;">Speed Round</h4><p style="color:var(--blue);">Answer 5 questions in 30 seconds</p></div><span class="qz-xp">+80 XP</span></div>
+      </div>
+
+      <div class="slbl ain ad7">Continue Learning</div>
+      <div class="ct-card ain ad7" onclick="openVidModal('Premium Selling Techniques','Selling Techniques')">
+        <div class="ct-head">
+          <img class="ct-th" src="https://z-cdn-media.chatglm.cn/files/670bbb48-c0e4-4102-949c-5fbe731c7def.png?auth_key=1879864095-a7694e13d11842d6b85c3dc650722acc-0-18e12ec644e91a8317f39db79890de66" alt="Module">
+          <div><h4>Premium Selling Techniques</h4><p>Selling Techniques &middot; 3 of 5 done</p></div>
+        </div>
+        <div class="ct-bar"><div class="ct-bar-f" style="width:60%;"></div></div>
+        <div class="ct-meta"><span><i class="fas fa-clock" style="margin-right:3px;"></i> 2 min left</span><span style="color:var(--green);font-weight:600;">Continue <i class="fas fa-arrow-right" style="font-size:10px;"></i></span></div>
+      </div>
+
+      <div class="slbl ain ad8">Today's Achievement</div>
+      <div class="ach-card ain ad8">
+        <h4>Your Progress Today</h4>
+        <div class="ach-grid">
+          <div class="ach-item"><div class="num">180</div><div class="lbl">XP Earned</div><div class="chg up"><i class="fas fa-arrow-up"></i> 24%</div></div>
+          <div class="ach-item"><div class="num">#12</div><div class="lbl">Current Rank</div><div class="chg up"><i class="fas fa-arrow-up"></i> 3</div></div>
+          <div class="ach-item"><div class="num">2</div><div class="lbl">Modules Done</div><div class="chg" style="color:var(--gold);"><i class="fas fa-star"></i> On track</div></div>
+        </div>
+      </div>
+      <div style="height:30px;"></div>
+    </div>
+
+    <!-- ========== LEARN (Gamified) ========== -->
+    <div id="screen-learn" class="screen">
+      <div class="ln-top">
+        <h1>Learning Journey</h1>
+        <p>Master your craft, one step at a time</p>
+        <div class="ln-stats">
+          <div class="ls-c"><div class="n">3</div><div class="l">Completed</div></div>
+          <div class="ls-c"><div class="n">Lv 4</div><div class="l">Current</div></div>
+          <div class="ls-c"><div class="n">2,480</div><div class="l">Total XP</div></div>
+        </div>
+      </div>
+      <div class="cat-chips"><div class="cat-chip active" onclick="fCat(this)">All</div><div class="cat-chip" onclick="fCat(this)">Product</div><div class="cat-chip" onclick="fCat(this)">Selling</div><div class="cat-chip" onclick="fCat(this)">Psychology</div><div class="cat-chip" onclick="fCat(this)">Premium</div></div>
+
+      <div class="journey-map" id="jMap">
+        <div class="deco-star" style="top:30px;left:160px;font-size:10px;animation-delay:0s;"><i class="fas fa-sparkles"></i></div>
+        <div class="deco-star" style="top:180px;right:20px;font-size:8px;animation-delay:1s;"><i class="fas fa-star"></i></div>
+        <div class="deco-star" style="top:360px;left:15px;font-size:7px;animation-delay:.5s;"><i class="fas fa-star"></i></div>
+        <div class="deco-star" style="top:540px;right:30px;font-size:9px;animation-delay:1.5s;"><i class="fas fa-sparkles"></i></div>
+        <div class="deco-star" style="top:720px;left:20px;font-size:8px;animation-delay:2s;"><i class="fas fa-star"></i></div>
+        <div class="deco-star" style="top:900px;right:15px;font-size:10px;animation-delay:.8s;"><i class="fas fa-sparkles"></i></div>
+        <div class="deco-star" style="top:1060px;left:30px;font-size:7px;animation-delay:1.2s;"><i class="fas fa-star"></i></div>
+
+        <svg class="journey-svg" viewBox="0 0 353 1200" preserveAspectRatio="xMidYMid meet">
+          <path d="M70 40 C70 40,70 90,70 120 C70 150,280 150,280 180 C280 210,280 240,280 270 C280 300,70 300,70 330 C70 360,70 390,70 420 C70 450,280 450,280 480 C280 510,280 540,280 570 C280 600,70 600,70 630 C70 660,70 690,70 720" fill="none" stroke="rgba(94,154,100,0.08)" stroke-width="40" stroke-linecap="round"/>
+          <path d="M70 40 C70 40,70 90,70 120 C70 150,280 150,280 180 C280 210,280 240,280 270 C280 300,70 300,70 330 C70 360,70 390,70 420 C70 450,280 450,280 480 C280 510,280 540,280 570 C280 600,70 600,70 630 C70 660,70 690,70 720" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M70 720 C70 750,280 750,280 780 C280 810,280 840,280 870 C280 900,70 900,70 930 C70 960,70 990,70 1020 C70 1050,280 1050,280 1080 C280 1110,280 1130,280 1150" fill="none" stroke="var(--border)" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 8"/>
+        </svg>
+
+        <!-- Node 1: Done Left -->
+        <div class="j-node" style="left:44px;top:14px;" onclick="openVidModal('Mattress Materials 101','Product Knowledge')">
+          <div class="j-circle done"><i class="fas fa-check"></i></div>
+          <div class="j-info j-info-left"><span class="j-cat c-pk">Product</span><h4>Mattress Materials 101</h4><div class="j-meta"><span><i class="fas fa-play-circle"></i> 4 videos</span><span><i class="fas fa-clock"></i> 8 min</span><span class="xp"><i class="fas fa-star"></i> +60 XP</span></div><div class="j-prog"><div class="j-prog-f" style="width:100%;"></div></div><div class="j-prog-t">Completed</div></div>
+        </div>
+        <!-- Node 2: Done Right -->
+        <div class="j-node" style="left:254px;top:154px;" onclick="openVidModal('The Discovery Conversation','Selling Techniques')">
+          <div class="j-circle done"><i class="fas fa-check"></i></div>
+          <div class="j-info j-info-right"><span class="j-cat c-st">Selling</span><h4>The Discovery Conversation</h4><div class="j-meta"><span><i class="fas fa-play-circle"></i> 3 videos</span><span><i class="fas fa-clock"></i> 6 min</span><span class="xp"><i class="fas fa-star"></i> +50 XP</span></div><div class="j-prog"><div class="j-prog-f" style="width:100%;"></div></div><div class="j-prog-t">Completed</div></div>
+        </div>
+        <!-- Node 3: Done Left -->
+        <div class="j-node" style="left:44px;top:304px;" onclick="openVidModal('Understanding Sleep Concerns','Customer Psychology')">
+          <div class="j-circle done"><i class="fas fa-check"></i></div>
+          <div class="j-info j-info-left"><span class="j-cat c-cp">Psychology</span><h4>Understanding Sleep Concerns</h4><div class="j-meta"><span><i class="fas fa-play-circle"></i> 5 videos</span><span><i class="fas fa-clock"></i> 10 min</span><span class="xp"><i class="fas fa-star"></i> +70 XP</span></div><div class="j-prog"><div class="j-prog-f" style="width:100%;"></div></div><div class="j-prog-t">Completed</div></div>
+        </div>
+        <!-- Milestone -->
+        <div class="milestone-banner" style="top:415px;"><i class="fas fa-trophy"></i><span>Milestone: Product Knowledge Unlocked!</span></div>
+        <!-- Node 4: Current Right -->
+        <div class="j-node" style="left:254px;top:444px;" onclick="openVidModal('Mattress Range Comparison','Mattress Comparison')">
+          <div class="j-circle current"><i class="fas fa-play" style="font-size:12px;"></i></div>
+          <div class="j-info j-info-right cur-info"><span class="j-cat c-mc">Comparison</span><h4>Mattress Range Comparison</h4><div class="j-meta"><span><i class="fas fa-play-circle"></i> 4 videos</span><span><i class="fas fa-clock"></i> 9 min</span><span class="xp"><i class="fas fa-star"></i> +60 XP</span></div><div class="j-prog"><div class="j-prog-f" style="width:25%;"></div></div><div class="j-prog-t">1 of 4 done</div></div>
+        </div>
+        <!-- Character -->
+        <div class="character char-bounce" id="char" style="left:290px;top:498px;">
+          <svg width="48" height="56" viewBox="0 0 48 56" fill="none"><ellipse cx="24" cy="42" rx="14" ry="12" fill="#5E9A64"/><circle cx="24" cy="20" r="12" fill="#FFDAB9"/><path d="M12 18C12 10,18 6,24 6C30 6,36 10,36 18C36 14,32 10,24 10C16 10,12 14,12 18Z" fill="#1A2744"/><circle cx="20" cy="19" r="2" fill="#1A2744"/><circle cx="28" cy="19" r="2" fill="#1A2744"/><path d="M20 24C21 26,27 26,28 24" stroke="#1A2744" stroke-width="1.2" stroke-linecap="round" fill="none"/><rect x="34" y="34" width="10" height="14" rx="1.5" fill="#C49A2A" transform="rotate(-15 39 41)"/><rect x="35" y="35" width="8" height="12" rx="1" fill="#FFF6DC" transform="rotate(-15 39 41)"/><rect x="17" y="50" width="5" height="6" rx="2" fill="#2D3E5F"/><rect x="26" y="50" width="5" height="6" rx="2" fill="#2D3E5F"/><ellipse cx="19" cy="56" rx="4" ry="2" fill="#1A2744"/><ellipse cx="28" cy="56" rx="4" ry="2" fill="#1A2744"/></svg>
+        </div>
+        <!-- Arrow -->
+        <div class="arrow-ind" style="left:305px;top:475px;"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 0L10 16M4 12L10 18L16 12" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+        <!-- Node 5: Locked Left -->
+        <div class="j-node" style="left:44px;top:594px;">
+          <div class="j-circle locked"><i class="fas fa-lock" style="font-size:14px;"></i></div>
+          <div class="j-info j-info-left lk-info"><span class="j-cat c-ps" style="background:var(--card-alt);color:var(--text-muted);">Premium</span><h4>Selling Premium Mattresses</h4><div class="j-meta"><span><i class="fas fa-play-circle"></i> 5 videos</span><span><i class="fas fa-clock"></i> 12 min</span><span class="xp"><i class="fas fa-star"></i> +80 XP</span></div></div>
+        </div>
+        <!-- Treasure 1 -->
+        <div class="treasure" style="left:145px;top:690px;" onclick="showXp('Complete previous modules to unlock!')">
+          <div class="treasure-glow"></div>
+          <svg width="56" height="48" viewBox="0 0 56 48" fill="none"><rect x="4" y="16" width="48" height="28" rx="4" fill="#C49A2A"/><rect x="6" y="18" width="44" height="24" rx="3" fill="#D4AA3A"/><path d="M18 16V12C18 6,38 6,38 12V16" stroke="#A07A1A" stroke-width="2.5" fill="none"/><rect x="22" y="22" width="12" height="3" rx="1.5" fill="#A07A1A"/><circle cx="28" cy="33" r="4" fill="#A07A1A"/><path d="M26 33L27.5 34.5L30.5 31.5" stroke="#FFF6DC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </div>
+        <!-- Node 6: Locked Right -->
+        <div class="j-node" style="left:254px;top:744px;">
+          <div class="j-circle locked"><i class="fas fa-lock" style="font-size:14px;"></i></div>
+          <div class="j-info j-info-right lk-info"><span class="j-cat c-oh" style="background:var(--card-alt);color:var(--text-muted);">Objection</span><h4>Handling Price Objections</h4><div class="j-meta"><span><i class="fas fa-play-circle"></i> 3 videos</span><span><i class="fas fa-clock"></i> 7 min</span><span class="xp"><i class="fas fa-star"></i> +55 XP</span></div></div>
+        </div>
+        <!-- Node 7: Locked Left -->
+        <div class="j-node" style="left:44px;top:894px;">
+          <div class="j-circle locked"><i class="fas fa-lock" style="font-size:14px;"></i></div>
+          <div class="j-info j-info-left lk-info"><span class="j-cat c-se" style="background:var(--card-alt);color:var(--text-muted);">Experience</span><h4>Creating In-Store Experience</h4><div class="j-meta"><span><i class="fas fa-play-circle"></i> 4 videos</span><span><i class="fas fa-clock"></i> 8 min</span><span class="xp"><i class="fas fa-star"></i> +60 XP</span></div></div>
+        </div>
+        <!-- Milestone 2 -->
+        <div class="milestone-banner" style="top:1005px;opacity:0.35;"><i class="fas fa-crown"></i><span>Final Milestone: Sales Champion</span></div>
+        <!-- Node 8: Locked Final Right -->
+        <div class="j-node" style="left:254px;top:1044px;">
+          <div class="j-circle locked" style="width:60px;height:60px;"><i class="fas fa-trophy" style="font-size:20px;color:var(--gold);opacity:0.4;"></i></div>
+          <div class="j-info j-info-right lk-info"><span class="j-cat" style="background:var(--gold-light);color:var(--gold);">Final</span><h4>Sales Champion Certification</h4><div class="j-meta"><span><i class="fas fa-award"></i> Certificate</span><span class="xp"><i class="fas fa-star"></i> +200 XP</span></div></div>
+        </div>
+        <!-- Treasure 2 -->
+        <div class="treasure lk-tr" style="left:145px;top:1140px;">
+          <svg width="64" height="56" viewBox="0 0 64 56" fill="none"><rect x="4" y="20" width="56" height="32" rx="5" fill="#A07A1A"/><rect x="6" y="22" width="52" height="28" rx="4" fill="#B8922A"/><path d="M20 20V14C20 6,44 6,44 14V20" stroke="#8A6A15" stroke-width="3" fill="none"/><rect x="24" y="28" width="16" height="4" rx="2" fill="#8A6A15"/><circle cx="32" cy="42" r="5" fill="#8A6A15"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== CATALOG ========== -->
+    <div id="screen-catalog" class="screen">
+      <div class="ctlg-h ain"><h1>Product Catalog</h1></div>
+      <div class="search-bar ain ad1"><i class="fas fa-search"></i><input type="text" placeholder="Search mattresses, features..." aria-label="Search products"></div>
+      <div class="filter-chips ain ad2"><div class="filter-chip active" onclick="fChip(this)">All</div><div class="filter-chip" onclick="fChip(this)">Orthopedic</div><div class="filter-chip" onclick="fChip(this)">Premium</div><div class="filter-chip" onclick="fChip(this)">Memory Foam</div><div class="filter-chip" onclick="fChip(this)">Spring</div><div class="filter-chip" onclick="fChip(this)">Dual Comfort</div></div>
+
+      <!-- Product 1: Ortho Plus -->
+      <div class="prod-card ain ad3" onclick="toggleAcc(this)">
+        <div style="position:relative;">
+          <img class="prod-img" src="https://z-cdn-media.chatglm.cn/files/4344ec7b-74a7-4f0f-a203-e6e059a859a6.png?auth_key=1879864095-9ea4f01a78cb4166bc6dfff4cb5f4334-0-f454127f26303482a231fecfa6073f76" alt="Sleepwell Ortho Plus">
+          <div class="prod-img-ov"><span class="prod-tier tp">Premium</span></div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">Sleepwell Ortho Plus</div>
+          <div class="prod-price">Starting from ₹24,999</div>
+          <div class="firmness"><span class="firmness-lbl">Firmness</span><div class="firmness-bar"><div class="firmness-marker" style="left:72%;"></div></div></div>
+          <div class="firmness-ends"><span>Soft</span><span>Medium</span><span>Firm</span></div>
+          <div class="prod-tags"><span class="prod-tag">Orthopedic Support</span><span class="prod-tag">Zoned Support</span><span class="prod-tag">Pressure Relief</span><span class="prod-tag">Edge-to-Edge</span></div>
+          <div class="prod-accordion">
+            <div class="acc-item"><button class="acc-trigger" onclick="event.stopPropagation();togAcc(this)">Best For <i class="fas fa-chevron-down"></i></button><div class="acc-body"><div class="acc-inner">Customers with back pain, seniors, side+back sleepers, anyone needing firm ergonomic support. The pressure point relief technology makes it ideal for those waking up with stiffness.</div></div></div>
+            <div class="acc-item"><button class="acc-trigger" onclick="event.stopPropagation();togAcc(this)">How to Pitch <i class="fas fa-chevron-down"></i></button><div class="acc-body"><div class="acc-inner">Start with the health angle: "Have you experienced back stiffness?" Demonstrate the zoned support. Mention doctor recommendations. Use the pressure relief visual to show how it adapts to body contours.</div></div></div>
+            <div class="acc-item"><button class="acc-trigger" onclick="event.stopPropagation();togAcc(this)">Common Objections <i class="fas fa-chevron-down"></i></button><div class="acc-body"><div class="acc-inner">"Too firm for me" — Suggest the Profile series as medium-firm alternative. "Why so expensive?" — Break down cost-per-night over 8 years: less than ₹9 per night.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2: Activa -->
+      <div class="prod-card ain ad4" onclick="toggleAcc(this)">
+        <div style="position:relative;">
+          <img class="prod-img" src="https://z-cdn-media.chatglm.cn/files/670bbb48-c0e4-4102-949c-5fbe731c7def.png?auth_key=1879864095-a7694e13d11842d6b85c3dc650722acc-0-18e12ec644e91a8317f39db79890de66" alt="Sleepwell Activa">
+          <div class="prod-img-ov"><span class="prod-tier tm">Mid-Range</span></div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">Sleepwell Activa</div>
+          <div class="prod-price">Starting from ₹12,999</div>
+          <div class="firmness"><span class="firmness-lbl">Firmness</span><div class="firmness-bar"><div class="firmness-marker" style="left:40%;"></div></div></div>
+          <div class="firmness-ends"><span>Soft</span><span>Medium</span><span>Firm</span></div>
+          <div class="prod-tags"><span class="prod-tag">High-Density Foam</span><span class="prod-tag">Breathable Cover</span><span class="prod-tag">Anti-Microbial</span></div>
+          <div class="prod-accordion">
+            <div class="acc-item"><button class="acc-trigger" onclick="event.stopPropagation();togAcc(this)">Best For <i class="fas fa-chevron-down"></i></button><div class="acc-body"><div class="acc-inner">Young professionals, guest rooms, customers seeking value-for-money comfort with adequate back support.</div></div></div>
+            <div class="acc-item"><button class="acc-trigger" onclick="event.stopPropagation();togAcc(this)">How to Pitch <i class="fas fa-chevron-down"></i></button><div class="acc-body"><div class="acc-inner">Lead with the breathable cover benefit for warm climates. Emphasize the 5-year warranty as confidence builder. Compare with competitor entry-level models.</div></div></div>
+            <div class="acc-item"><button class="acc-trigger" onclick="event.stopPropagation();togAcc(this)">Common Objections <i class="fas fa-chevron-down"></i></button><div class="acc-body"><div class="acc-inner">"It's too basic" — Highlight the high-density core that outlasts cheaper alternatives. "Can I get something softer?" — Show Dual Comfort as an alternative.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3: Dual Comfort -->
+      <div class="prod-card ain ad5" onclick="toggleAcc(this)">
+        <div style="position:relative;">
+          <img class="prod-img" src="https://z-cdn-media.chatglm.cn/files/93bf4ec7d-a341-49fc-9acb-288a4ac04a36.png?auth_key=1879864095-050db3a462e74ecb9755c0051f856814-0-76be50c1add3f07909cfbbcfa30f9ac3" alt="Sleepwell Dual Comfort">
+          <div class="prod-img-ov"><span class="prod-tier tv">Value</span></div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">Sleepwell Dual Comfort</div>
+          <div class="prod-price">Starting from ₹9,499</div>
+          <div class="firmness"><span class="firmness-lbl">Firmness</span><div class="firmness-bar"><div class="firmness-marker" style="left:50%;"></div></div></div>
+          <div class="firmness-ends"><span>Soft</span><span>Medium</span><span>Firm</span></div>
+          <div class="prod-tags"><span class="prod-tag">Reversible</span><span class="prod-tag">Soft + Firm Side</span><span class="prod-tag">Budget Friendly</span></div>
+          <div class="prod-accordion">
+            <div class="acc-item"><button class="acc-trigger" onclick="event.stopPropagation();togAcc(this)">Best For <i class="fas fa-chevron-down"></i></button><div class="acc-body"><div class="acc-inner">Couples with different firmness preferences, first-time mattress buyers, students looking for affordability.</div></div></div>
+            <div class="acc-item"><button class="acc-trigger" onclick="event.stopPropagation();togAcc(this)">How to Pitch <i class="fas fa-chevron-down"></i></button><div class="acc-body"><div class="acc-inner">"Two mattresses in one" is your hook. Flip the in-store sample to demonstrate both sides. Great for undecided customers who want flexibility.</div></div></div>
+            <div class="acc-item"><button class="acc-trigger" onclick="event.stopPropagation();togAcc(this)">Common Objections <i class="fas fa-chevron-down"></i></button><div class="acc-body"><div class="acc-inner">"Is the soft side too soft?" — Let them try it in-store. "Will it sag?" — Explain the rebonded foam core provides lasting structural integrity.</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div style="height:30px;"></div>
+    </div>
+
+    <!-- ========== REELS ========== -->
+    <div id="screen-reels" class="screen">
+
+      <!-- Reel 1: Rajesh -->
+      <div class="reel-slide" data-reel="0">
+        <div class="reel-bg" style="background-image:url('https://z-cdn-media.chatglm.cn/files/4344ec7b-74a7-4f0f-a203-e6e059a859a6.png?auth_key=1879864095-9ea4f01a78cb4166bc6dfff4cb5f4334-0-f454127f26303482a231fecfa6073f76');"></div>
+        <div class="reel-gradient"></div>
+        <div class="reel-top-bar">
+          <div class="reel-top-left">
+            <button class="reel-create-btn" onclick="openCreateReelModal()" aria-label="Create Reel"><i class="fas fa-plus"></i></button>
+            <span class="reel-top-title">Reels</span>
+          </div>
+          <div class="reel-sound-icon" onclick="toggleReelSound(this)"><i class="fas fa-volume-up"></i></div>
+        </div>
+        <div class="reel-right-actions">
+          <div class="reel-action" onclick="toggleReelLike(this)">
+            <div class="reel-action-icon"><i class="far fa-heart"></i></div>
+            <span class="reel-action-label">2.4K</span>
+          </div>
+          <div class="reel-action" onclick="openShareModal()">
+            <div class="reel-action-icon"><i class="far fa-paper-plane"></i></div>
+            <span class="reel-action-label">Share</span>
+          </div>
+          <div class="reel-action" onclick="toggleReelBookmark(this)">
+            <div class="reel-action-icon"><i class="far fa-bookmark"></i></div>
+            <span class="reel-action-label">Save</span>
+          </div>
+          <div class="reel-action" onclick="showReelComments()">
+            <div class="reel-action-icon"><i class="far fa-comment-dots"></i></div>
+            <span class="reel-action-label">86</span>
+          </div>
+        </div>
+        <div class="reel-bottom">
+          <div class="reel-user-row">
+            <img class="reel-user-av" src="https://picsum.photos/seed/rajesh1/76/76.jpg" alt="Rajesh">
+            <div class="reel-user-info">
+              <div class="reel-user-name">Rajesh Kumar <i class="fas fa-check-circle verified"></i></div>
+              <div class="reel-user-region">West Mumbai</div>
+            </div>
+            <button class="reel-follow-btn" onclick="toggleFollow(this)">Follow</button>
+          </div>
+          <div class="reel-caption">Closed an Ortho Plus sale by asking about morning back stiffness! Discovery questions from Module 2 are gold. <span class="reel-hashtag">#SalesWin #SleepwellChampion</span></div>
+          <div class="reel-music"><i class="fas fa-music"></i><span>Sleepwell Training Mix - Motivation Beats&nbsp;&nbsp;&nbsp;Sleepwell Training Mix - Motivation Beats</span></div>
+        </div>
+        <div class="reel-progress"><div class="reel-progress-bar" style="animation-play-state:running;"></div></div>
+      </div>
+
+      <!-- Reel 2: Anita -->
+      <div class="reel-slide" data-reel="1">
+        <div class="reel-bg" style="background-image:url('https://z-cdn-media.chatglm.cn/files/670bbb48-c0e4-4102-949c-5fbe731c7def.png?auth_key=1879864095-a7694e13d11842d6b85c3dc650722acc-0-18e12ec644e91a8317f39db79890de66');"></div>
+        <div class="reel-gradient"></div>
+        <div class="reel-top-bar">
+          <div class="reel-top-left">
+            <button class="reel-create-btn" onclick="openCreateReelModal()" aria-label="Create Reel"><i class="fas fa-plus"></i></button>
+            <span class="reel-top-title">Reels</span>
+          </div>
+          <div class="reel-sound-icon" onclick="toggleReelSound(this)"><i class="fas fa-volume-up"></i></div>
+        </div>
+        <div class="reel-right-actions">
+          <div class="reel-action" onclick="toggleReelLike(this)">
+            <div class="reel-action-icon"><i class="far fa-heart"></i></div>
+            <span class="reel-action-label">1.8K</span>
+          </div>
+          <div class="reel-action" onclick="openShareModal()">
+            <div class="reel-action-icon"><i class="far fa-paper-plane"></i></div>
+            <span class="reel-action-label">Share</span>
+          </div>
+          <div class="reel-action" onclick="toggleReelBookmark(this)">
+            <div class="reel-action-icon"><i class="far fa-bookmark"></i></div>
+            <span class="reel-action-label">Save</span>
+          </div>
+          <div class="reel-action" onclick="showReelComments()">
+            <div class="reel-action-icon"><i class="far fa-comment-dots"></i></div>
+            <span class="reel-action-label">52</span>
+          </div>
+        </div>
+        <div class="reel-bottom">
+          <div class="reel-user-row">
+            <img class="reel-user-av" src="https://picsum.photos/seed/anita2/76/76.jpg" alt="Anita">
+            <div class="reel-user-info">
+              <div class="reel-user-name">Anita Verma <i class="fas fa-fire" style="color:#E8833A;font-size:12px;"></i></div>
+              <div class="reel-user-region">South Bangalore</div>
+            </div>
+            <button class="reel-follow-btn following" onclick="toggleFollow(this)">Following</button>
+          </div>
+          <div class="reel-caption">Couple couldn't decide between Activa and Dual Comfort — used the flip demo and they bought on the spot! <span class="reel-hashtag">#FlipDemo #MattressTips</span></div>
+          <div class="reel-music"><i class="fas fa-music"></i><span>Original Audio - Anita Verma&nbsp;&nbsp;&nbsp;Original Audio - Anita Verma</span></div>
+        </div>
+        <div class="reel-progress"><div class="reel-progress-bar"></div></div>
+      </div>
+
+      <!-- Reel 3: Vikram -->
+      <div class="reel-slide" data-reel="2">
+        <div class="reel-bg" style="background-image:url('https://z-cdn-media.chatglm.cn/files/93bf4ec7d-a341-49fc-9acb-288a4ac04a36.png?auth_key=1879864095-050db3a462e74ecb9755c0051f856814-0-76be50c1add3f07909cfbbcfa30f9ac3');"></div>
+        <div class="reel-gradient"></div>
+        <div class="reel-top-bar">
+          <div class="reel-top-left">
+            <button class="reel-create-btn" onclick="openCreateReelModal()" aria-label="Create Reel"><i class="fas fa-plus"></i></button>
+            <span class="reel-top-title">Reels</span>
+          </div>
+          <div class="reel-sound-icon" onclick="toggleReelSound(this)"><i class="fas fa-volume-up"></i></div>
+        </div>
+        <div class="reel-right-actions">
+          <div class="reel-action" onclick="toggleReelLike(this)">
+            <div class="reel-action-icon"><i class="far fa-heart"></i></div>
+            <span class="reel-action-label">3.1K</span>
+          </div>
+          <div class="reel-action" onclick="openShareModal()">
+            <div class="reel-action-icon"><i class="far fa-paper-plane"></i></div>
+            <span class="reel-action-label">Share</span>
+          </div>
+          <div class="reel-action" onclick="toggleReelBookmark(this)">
+            <div class="reel-action-icon"><i class="far fa-bookmark"></i></div>
+            <span class="reel-action-label">Save</span>
+          </div>
+          <div class="reel-action" onclick="showReelComments()">
+            <div class="reel-action-icon"><i class="far fa-comment-dots"></i></div>
+            <span class="reel-action-label">124</span>
+          </div>
+        </div>
+        <div class="reel-bottom">
+          <div class="reel-user-row">
+            <img class="reel-user-av" src="https://picsum.photos/seed/vikram3/76/76.jpg" alt="Vikram">
+            <div class="reel-user-info">
+              <div class="reel-user-name">Vikram Singh</div>
+              <div class="reel-user-region">North Chandigarh</div>
+            </div>
+            <button class="reel-follow-btn" onclick="toggleFollow(this)">Follow</button>
+          </div>
+          <div class="reel-caption">My secret for "I'll think about it" — save their choice and offer a 2-day reminder. 3 out of 5 came back this month! <span class="reel-hashtag">#SalesTips #FollowUpWin</span></div>
+          <div class="reel-music"><i class="fas fa-music"></i><span>Trending Sound - Sales Motivation&nbsp;&nbsp;&nbsp;Trending Sound - Sales Motivation</span></div>
+        </div>
+        <div class="reel-progress"><div class="reel-progress-bar"></div></div>
+      </div>
+
+      <!-- Reel 4: Meera -->
+      <div class="reel-slide" data-reel="3">
+        <div class="reel-bg" style="background-image:url('https://z-cdn-media.chatglm.cn/files/4344ec7b-74a7-4f0f-a203-e6e059a859a6.png?auth_key=1879864095-9ea4f01a78cb4166bc6dfff4cb5f4334-0-f454127f26303482a231fecfa6073f76');"></div>
+        <div class="reel-gradient"></div>
+        <div class="reel-top-bar">
+          <div class="reel-top-left">
+            <button class="reel-create-btn" onclick="openCreateReelModal()" aria-label="Create Reel"><i class="fas fa-plus"></i></button>
+            <span class="reel-top-title">Reels</span>
+          </div>
+          <div class="reel-sound-icon" onclick="toggleReelSound(this)"><i class="fas fa-volume-up"></i></div>
+        </div>
+        <div class="reel-right-actions">
+          <div class="reel-action liked-state" onclick="toggleReelLike(this)">
+            <div class="reel-action-icon liked-icon"><i class="fas fa-heart"></i></div>
+            <span class="reel-action-label">5.6K</span>
+          </div>
+          <div class="reel-action" onclick="openShareModal()">
+            <div class="reel-action-icon"><i class="far fa-paper-plane"></i></div>
+            <span class="reel-action-label">Share</span>
+          </div>
+          <div class="reel-action" onclick="toggleReelBookmark(this)">
+            <div class="reel-action-icon"><i class="fas fa-bookmark" style="color:var(--gold);"></i></div>
+            <span class="reel-action-label">Saved</span>
+          </div>
+          <div class="reel-action" onclick="showReelComments()">
+            <div class="reel-action-icon"><i class="far fa-comment-dots"></i></div>
+            <span class="reel-action-label">203</span>
+          </div>
+        </div>
+        <div class="reel-bottom">
+          <div class="reel-user-row">
+            <img class="reel-user-av" src="https://picsum.photos/seed/meera4/76/76.jpg" alt="Meera">
+            <div class="reel-user-info">
+              <div class="reel-user-name">Meera Joshi <i class="fas fa-trophy" style="color:var(--gold);font-size:11px;"></i></div>
+              <div class="reel-user-region">East Kolkata</div>
+            </div>
+            <button class="reel-follow-btn following" onclick="toggleFollow(this)">Following</button>
+          </div>
+          <div class="reel-caption">From 8 units/month to 22 units! The game-changer: asking the RIGHT questions before recommending. Full journey in my story. <span class="reel-hashtag">#ChampionJourney #TopSeller</span></div>
+          <div class="reel-music"><i class="fas fa-music"></i><span>Champion Anthem - Success Vibes&nbsp;&nbsp;&nbsp;Champion Anthem - Success Vibes</span></div>
+        </div>
+        <div class="reel-progress"><div class="reel-progress-bar"></div></div>
+      </div>
+
+      <!-- Reel 5: Suresh -->
+      <div class="reel-slide" data-reel="4">
+        <div class="reel-bg" style="background-image:url('https://z-cdn-media.chatglm.cn/files/670bbb48-c0e4-4102-949c-5fbe731c7def.png?auth_key=1879864095-a7694e13d11842d6b85c3dc650722acc-0-18e12ec644e91a8317f39db79890de66');"></div>
+        <div class="reel-gradient"></div>
+        <div class="reel-top-bar">
+          <div class="reel-top-left">
+            <button class="reel-create-btn" onclick="openCreateReelModal()" aria-label="Create Reel"><i class="fas fa-plus"></i></button>
+            <span class="reel-top-title">Reels</span>
+          </div>
+          <div class="reel-sound-icon" onclick="toggleReelSound(this)"><i class="fas fa-volume-up"></i></div>
+        </div>
+        <div class="reel-right-actions">
+          <div class="reel-action" onclick="toggleReelLike(this)">
+            <div class="reel-action-icon"><i class="far fa-heart"></i></div>
+            <span class="reel-action-label">982</span>
+          </div>
+          <div class="reel-action" onclick="openShareModal()">
+            <div class="reel-action-icon"><i class="far fa-paper-plane"></i></div>
+            <span class="reel-action-label">Share</span>
+          </div>
+          <div class="reel-action" onclick="toggleReelBookmark(this)">
+            <div class="reel-action-icon"><i class="far fa-bookmark"></i></div>
+            <span class="reel-action-label">Save</span>
+          </div>
+          <div class="reel-action" onclick="showReelComments()">
+            <div class="reel-action-icon"><i class="far fa-comment-dots"></i></div>
+            <span class="reel-action-label">38</span>
+          </div>
+        </div>
+        <div class="reel-bottom">
+          <div class="reel-user-row">
+            <img class="reel-user-av" src="https://picsum.photos/seed/suresh-r/76/76.jpg" alt="Suresh">
+            <div class="reel-user-info">
+              <div class="reel-user-name">Suresh Menon</div>
+              <div class="reel-user-region">South Kochi</div>
+            </div>
+            <button class="reel-follow-btn" onclick="toggleFollow(this)">Follow</button>
+          </div>
+          <div class="reel-caption">How I demonstrate edge-to-edge support on the Ortho Plus — customers sit on the edge and feel the difference instantly! <span class="reel-hashtag">#ProductDemo #OrthoPlus</span></div>
+          <div class="reel-music"><i class="fas fa-music"></i><span>Original Audio - Suresh Menon&nbsp;&nbsp;&nbsp;Original Audio - Suresh Menon</span></div>
+        </div>
+        <div class="reel-progress"><div class="reel-progress-bar"></div></div>
+      </div>
+
+    </div>
+
+    <!-- ========== LEADERBOARD ========== -->
+    <div id="screen-leaderboard" class="screen">
+      <div class="ain"><h1 class="lb-h" style="font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy);">Leaderboard</h1></div>
+      <div class="lb-tabs ain ad1"><button class="lb-tab active" onclick="sLbTab(this)">Region</button><button class="lb-tab" onclick="sLbTab(this)">Global</button></div>
+
+      <!-- Podium -->
+      <div class="podium ain ad2">
+        <div class="podium-item second"><div class="podium-rk">2</div><img class="podium-av" src="https://picsum.photos/seed/amit-lb/104/104.jpg" alt=""><div class="podium-nm">Amit Patel</div><div class="podium-xp">3,210 XP</div><div class="podium-bar">2</div></div>
+        <div class="podium-item first"><div class="podium-rk">1</div><img class="podium-av" src="https://picsum.photos/seed/meera-lb/128/128.jpg" alt=""><div class="podium-nm">Meera Joshi</div><div class="podium-xp">3,840 XP</div><div class="podium-bar">1</div></div>
+        <div class="podium-item third"><div class="podium-rk">3</div><img class="podium-av" src="https://picsum.photos/seed/rajesh-lb/104/104.jpg" alt=""><div class="podium-nm">Rajesh Kumar</div><div class="podium-xp">3,055 XP</div><div class="podium-bar">3</div></div>
+      </div>
+
+      <!-- Your Position -->
+      <div class="your-pos ain ad3">
+        <div class="yp-hd"><div class="yp-rk">12</div><div class="yp-info"><h4>Your Position</h4><p>Priya Sharma &middot; North Delhi</p></div><div class="yp-xp">2,480 XP</div></div>
+        <div class="nr"><div class="nr-top"><span>Rank #11 — Sunita Rao</span><span>320 XP to go</span></div><div class="nr-bar"><div class="nr-fill" style="width:72%;"></div></div></div>
+      </div>
+
+      <!-- Rankings -->
+      <div class="rank-list ain ad4">
+        <div class="rank-item"><div class="rank-num">4</div><img class="rank-av" src="https://picsum.photos/seed/sunita-r/76/76.jpg" alt=""><div class="rank-info"><div class="rank-nm">Sunita Rao</div><div class="rank-rg">South Hyderabad</div></div><div class="rank-xp">2,800</div><div class="rank-chg up"><i class="fas fa-arrow-up"></i></div></div>
+        <div class="rank-item"><div class="rank-num">5</div><img class="rank-av" src="https://picsum.photos/seed/karan-r/76/76.jpg" alt=""><div class="rank-info"><div class="rank-nm">Karan Malhotra</div><div class="rank-rg">North Delhi</div></div><div class="rank-xp">2,750</div><div class="rank-chg dn"><i class="fas fa-arrow-down"></i></div></div>
+        <div class="rank-item"><div class="rank-num">6</div><img class="rank-av" src="https://picsum.photos/seed/deepa-r/76/76.jpg" alt=""><div class="rank-info"><div class="rank-nm">Deepa Nair</div><div class="rank-rg">South Chennai</div></div><div class="rank-xp">2,690</div><div class="rank-chg up"><i class="fas fa-arrow-up"></i></div></div>
+        <div class="rank-item"><div class="rank-num">7</div><img class="rank-av" src="https://picsum.photos/seed/arjun-r/76/76.jpg" alt=""><div class="rank-info"><div class="rank-nm">Arjun Reddy</div><div class="rank-rg">South Bangalore</div></div><div class="rank-xp">2,620</div><div class="rank-chg up"><i class="fas fa-arrow-up"></i></div></div>
+        <div class="rank-item"><div class="rank-num">8</div><img class="rank-av" src="https://picsum.photos/seed/pooja-r/76/76.jpg" alt=""><div class="rank-info"><div class="rank-nm">Pooja Gupta</div><div class="rank-rg">West Pune</div></div><div class="rank-xp">2,580</div><div class="rank-chg dn"><i class="fas fa-arrow-down"></i></div></div>
+        <div class="rank-item"><div class="rank-num">9</div><img class="rank-av" src="https://picsum.photos/seed/suresh-r/76/76.jpg" alt=""><div class="rank-info"><div class="rank-nm">Suresh Menon</div><div class="rank-rg">South Kochi</div></div><div class="rank-xp">2,540</div><div class="rank-chg up"><i class="fas fa-arrow-up"></i></div></div>
+        <div class="rank-item"><div class="rank-num">10</div><img class="rank-av" src="https://picsum.photos/seed/neha-r/76/76.jpg" alt=""><div class="rank-info"><div class="rank-nm">Neha Agarwal</div><div class="rank-rg">North Jaipur</div></div><div class="rank-xp">2,510</div><div class="rank-chg dn"><i class="fas fa-arrow-down"></i></div></div>
+      </div>
+      <div style="height:30px;"></div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav id="bottom-nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-item active" onclick="swScr('home',this)" tabindex="0" aria-label="Home"><i class="fas fa-home"></i><span>Home</span></div>
+    <div class="nav-item" onclick="swScr('learn',this)" tabindex="0" aria-label="Learn"><i class="fas fa-route"></i><span>Learn</span></div>
+    <div class="nav-item" onclick="swScr('catalog',this)" tabindex="0" aria-label="Catalog"><i class="fas fa-th-large"></i><span>Catalog</span></div>
+    <div class="nav-item" onclick="swScr('reels',this)" tabindex="0" aria-label="Reels"><i class="fas fa-film"></i><span>Reels</span></div>
+    <div class="nav-item" onclick="swScr('leaderboard',this)" tabindex="0" aria-label="Leaderboard"><i class="fas fa-trophy"></i><span>Ranks</span></div>
+  </nav>
+
+  <!-- JHAPKI -->
+  <button id="jhapki-btn" onclick="openChatModal()" aria-label="Ask Jhapki"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="16" r="10" fill="rgba(255,255,255,0.9)"/><ellipse cx="20" cy="30" rx="12" ry="6" fill="rgba(255,255,255,0.85)"/><circle cx="16.5" cy="14.5" r="1.8" fill="#3D6B42"/><circle cx="23.5" cy="14.5" r="1.8" fill="#3D6B42"/><path d="M17 18.5C18 19.5 22 19.5 23 18.5" stroke="#3D6B42" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="10" r="4" fill="rgba(255,255,255,0.4)"/><circle cx="32" cy="10" r="4" fill="rgba(255,255,255,0.4)"/></svg></button>
+
+  <!-- VIDEO MODAL -->
+  <div class="modal-ov" id="vid-modal">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-hdr"><h3 id="vid-title">Module</h3><button class="modal-cls" onclick="clModal('vid-modal')"><i class="fas fa-times"></i></button></div>
+      <div class="modal-body">
+        <div class="vid-area" id="vidArea">
+          <img id="vidThumb" src="https://z-cdn-media.chatglm.cn/files/4344ec7b-74a7-4f0f-a203-e6e059a859a6.png?auth_key=1879864095-9ea4f01a78cb4166bc6dfff4cb5f4334-0-f454127f26303482a231fecfa6073f76" alt="Video" style="width:100%;height:100%;object-fit:cover;opacity:0.5;">
+          <div class="vid-play" onclick="playVid(this)"><i class="fas fa-play"></i></div>
+        </div>
+        <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px;display:flex;align-items:center;gap:12px;"><span><i class="fas fa-clock" style="margin-right:4px;"></i>2:15</span><span><i class="fas fa-eye" style="margin-right:4px;"></i>342 views</span></div>
+        <div style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:10px;">Playlist</div>
+        <div class="pl-item act"><div class="pl-num"><i class="fas fa-play" style="font-size:9px;"></i></div><div class="pl-info"><h5>Introduction</h5><p>2:15</p></div><span class="pl-dur"><i class="fas fa-check-circle" style="color:var(--green);"></i></span></div>
+        <div class="pl-item"><div class="pl-num">2</div><div class="pl-info"><h5>Deep Dive</h5><p>2:30</p></div><span class="pl-dur">2:30</span></div>
+        <div class="pl-item"><div class="pl-num">3</div><div class="pl-info"><h5>Practice Scenario</h5><p>1:55</p></div><span class="pl-dur">1:55</span></div>
+        <div class="pl-item"><div class="pl-num">4</div><div class="pl-info"><h5>Quick Quiz</h5><p>1:00</p></div><span class="pl-dur"><i class="fas fa-question-circle" style="color:var(--gold);"></i></span></div>
+        <div style="font-size:14px;font-weight:700;color:var(--navy);margin:16px 0 10px;">Quick Reference</div>
+        <div class="ref-card"><h5><i class="fas fa-bed" style="margin-right:6px;color:var(--green);"></i>Key Product Point</h5><p>Always connect the product feature to the customer's stated need before discussing price.</p></div>
+        <div class="ref-card"><h5><i class="fas fa-lightbulb" style="margin-right:6px;color:var(--gold);"></i>Pro Tip</h5><p>Ask "How do you feel when you wake up?" — the answer reveals more than "What mattress do you want?"</p></div>
+        <button class="jhapki-inline" onclick="clModal('vid-modal');setTimeout(openChatModal,400);"><svg width="20" height="20" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="16" r="8" fill="currentColor"/><ellipse cx="20" cy="28" rx="9" ry="5" fill="currentColor"/></svg> Ask Jhapki about this topic</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ MODAL -->
+  <div class="modal-ov" id="qz-modal">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-hdr"><h3>Quick Challenge</h3><button class="modal-cls" onclick="clModal('qz-modal')"><i class="fas fa-times"></i></button></div>
+      <div class="modal-body" id="qz-body">
+        <div style="text-align:center;margin-bottom:16px;"><span style="font-size:11px;font-weight:700;color:var(--blue);background:var(--blue-light);padding:3px 10px;border-radius:8px;">MATCH THE MATTRESS</span></div>
+        <div class="qz-q">A customer says: "I wake up with lower back pain every morning." Which mattress do you recommend?</div>
+        <div class="qz-opts" id="qz-opts">
+          <button class="qz-op" onclick="selQz(this,false)">Sleepwell Dual Comfort</button>
+          <button class="qz-op" onclick="selQz(this,true)">Sleepwell Ortho Plus</button>
+          <button class="qz-op" onclick="selQz(this,false)">Sleepwell Activa</button>
+          <button class="qz-op" onclick="selQz(this,false)">Sleepwell Natural Latex</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT MODAL -->
+  <div class="modal-ov" id="chat-modal">
+    <div class="modal-sheet" style="max-height:80%;">
+      <div class="modal-handle"></div>
+      <div class="modal-hdr">
+        <div style="display:flex;align-items:center;gap:10px;"><div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green-dark));display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="16" r="10" fill="rgba(255,255,255,0.9)"/><circle cx="16.5" cy="14.5" r="1.8" fill="#3D6B42"/><circle cx="23.5" cy="14.5" r="1.8" fill="#3D6B42"/><path d="M17 18.5C18 19.5 22 19.5 23 18.5" stroke="#3D6B42" stroke-width="1.2" stroke-linecap="round"/></svg></div><div><h3 style="font-size:15px;margin-bottom:0;">Jhapki</h3><span style="font-size:10px;color:var(--green);font-weight:600;">Sleep Expert AI</span></div></div>
+        <button class="modal-cls" onclick="clModal('chat-modal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="chat-msgs" id="chatMsgs">
+          <div class="chat-msg bot"><div class="chat-av-sm"><i class="fas fa-moon" style="font-size:11px;"></i></div><div class="chat-bub">Hello Priya! I'm Jhapki, your sleep expert companion. How can I help you today? Ask me about any Sleepwell product, selling techniques, or customer scenarios.</div></div>
+        </div>
+        <div class="chat-inp-w"><input class="chat-inp" type="text" placeholder="Ask about any mattress or sales scenario..." id="chatInp" aria-label="Type your message" onkeydown="if(event.key==='Enter')sendChat()"><button class="chat-send" onclick="sendChat()" aria-label="Send"><i class="fas fa-paper-plane"></i></button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREATE REEL MODAL -->
+  <div class="modal-ov" id="create-reel-modal">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-hdr"><h3><i class="fas fa-film" style="margin-right:8px;color:var(--green);"></i>Create Reel</h3><button class="modal-cls" onclick="clModal('create-reel-modal')"><i class="fas fa-times"></i></button></div>
+      <div class="modal-body">
+        <div class="create-reel-area" id="reelUploadArea" onclick="document.getElementById('reelFileInput').click()">
+          <div class="upload-prompt" id="reelUploadPrompt">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <h4>Upload Your Reel</h4>
+            <p>Tap to select a video (9:16 format)</p>
+          </div>
+        </div>
+        <input type="file" id="reelFileInput" accept="video/*" style="display:none;" onchange="handleReelFile(this)">
+        <div class="create-reel-capture">
+          <button class="create-reel-btn" onclick="recordReel()"><i class="fas fa-video"></i><span>Record</span></button>
+          <button class="create-reel-btn" onclick="document.getElementById('reelFileInput').click()"><i class="fas fa-photo-video"></i><span>Gallery</span></button>
+          <button class="create-reel-btn" onclick="addReelEffects()"><i class="fas fa-magic"></i><span>Effects</span></button>
+        </div>
+        <textarea class="reel-desc-input" placeholder="Add a caption... Share your sales tip, product demo, or champion moment!" id="reelCaption"></textarea>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <span style="font-size:11px;font-weight:700;color:var(--text-muted);margin-right:4px;">Tags:</span>
+          <button class="prod-tag" style="cursor:pointer;" onclick="addReelTag(this)">#SalesWin</button>
+          <button class="prod-tag" style="cursor:pointer;" onclick="addReelTag(this)">#ProductDemo</button>
+          <button class="prod-tag" style="cursor:pointer;" onclick="addReelTag(this)">#SleepwellChampion</button>
+          <button class="prod-tag" style="cursor:pointer;" onclick="addReelTag(this)">#MattressTips</button>
+        </div>
+        <button class="reel-publish-btn" onclick="publishReel()"><i class="fas fa-paper-plane" style="margin-right:8px;"></i>Publish to Champion Community</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARE MODAL -->
+  <div class="modal-ov" id="share-modal">
+    <div class="modal-sheet" style="max-height:50%;">
+      <div class="modal-handle"></div>
+      <div class="modal-hdr"><h3>Share Reel</h3><button class="modal-cls" onclick="clModal('share-modal')"><i class="fas fa-times"></i></button></div>
+      <div class="modal-body" style="text-align:center;">
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">Share this reel with fellow champions</p>
+        <div class="share-grid">
+          <div class="share-opt" onclick="shareVia('whatsapp')"><div class="share-opt-icon whatsapp"><i class="fab fa-whatsapp"></i></div><span>WhatsApp</span></div>
+          <div class="share-opt" onclick="shareVia('telegram')"><div class="share-opt-icon telegram"><i class="fab fa-telegram-plane"></i></div><span>Telegram</span></div>
+          <div class="share-opt" onclick="shareVia('instagram')"><div class="share-opt-icon instagram"><i class="fab fa-instagram"></i></div><span>Instagram</span></div>
+          <div class="share-opt" onclick="shareVia('copy')"><div class="share-opt-icon copy"><i class="fas fa-link"></i></div><span>Copy Link</span></div>
+        </div>
+        <div style="margin-top:12px;padding:12px;background:var(--card);border-radius:12px;display:flex;align-items:center;gap:10px;">
+          <img src="https://picsum.photos/seed/priya42/40/40.jpg" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+          <div style="flex:1;text-align:left;"><div style="font-size:12px;font-weight:700;color:var(--navy);">Share to Champions</div><div style="font-size:10px;color:var(--text-muted);">Send directly to fellow champions</div></div>
+          <button style="padding:6px 14px;border-radius:14px;border:none;background:var(--green);color:var(--white);font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;" onclick="shareVia('champions')">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="xp-toast"><i class="fas fa-star"></i> <span id="xp-txt">+50 XP!</span></div>
+</div>
+
+<script>
+/* Images */
+const IMG1='https://z-cdn-media.chatglm.cn/files/4344ec7b-74a7-4f0f-a203-e6e059a859a6.png?auth_key=1879864095-9ea4f01a78cb4166bc6dfff4cb5f4334-0-f454127f26303482a231fecfa6073f76';
+const IMG2='https://z-cdn-media.chatglm.cn/files/670bbb48-c0e4-4102-949c-5fbe731c7def.png?auth_key=1879864095-a7694e13d11842d6b85c3dc650722acc-0-18e12ec644e91a8317f39db79890de66';
+const IMG3='https://z-cdn-media.chatglm.cn/files/93bf4ec7d-a341-49fc-9acb-288a4ac04a36.png?auth_key=1879864095-050db3a462e74ecb9755c0051f856814-0-76be50c1add3f07909cfbbcfa30f9ac3';
+
+/* Onboarding */
+let obS=0;
+function nextOb(){const c=document.getElementById('ob'+obS),n=document.getElementById('ob'+(obS+1));if(!n){skipOb();return;}c.classList.add('prev');c.classList.remove('hid');n.classList.remove('hid');n.classList.remove('prev');obS++;}
+function skipOb(){document.getElementById('onboarding').classList.add('hidden');setTimeout(()=>{document.getElementById('onboarding').style.display='none';},500);}
+
+/* Navigation */
+function swScr(n,el){document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));el.classList.add('active');document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const t=document.getElementById('screen-'+n);if(t){t.classList.add('active');t.scrollTop=0;t.querySelectorAll('.ain').forEach(a=>{a.style.animation='none';a.offsetHeight;a.style.animation='';});}}
+
+/* Chips */
+function fCat(el){el.parentElement.querySelectorAll('.cat-chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');}
+function fChip(el){el.parentElement.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');}
+
+/* Community tabs — removed (replaced with Reels) */
+
+/* Leaderboard tabs */
+function sLbTab(el){el.parentElement.querySelectorAll('.lb-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+
+/* Like toggle */
+function togLike(btn){btn.classList.toggle('liked');const i=btn.querySelector('i');if(btn.classList.contains('liked')){i.className='fas fa-heart';const t=btn.textContent.trim();const n=parseInt(t.replace(/\D/g,''))||0;btn.innerHTML='<i class="fas fa-heart"></i> '+(n+1);}else{i.className='far fa-heart';const t=btn.textContent.trim();const n=parseInt(t.replace(/\D/g,''))||0;btn.innerHTML='<i class="far fa-heart"></i> '+Math.max(0,n-1);}}
+
+/* Accordion */
+function togAcc(btn){const bd=btn.nextElementSibling;const op=bd.classList.contains('open');btn.closest('.prod-accordion').querySelectorAll('.acc-body').forEach(b=>b.classList.remove('open'));btn.closest('.prod-accordion').querySelectorAll('.acc-trigger').forEach(t=>t.classList.remove('open'));if(!op){bd.classList.add('open');btn.classList.add('open');}}
+function toggleAcc(){} // no-op for card click
+
+/* Modals */
+function openVidModal(title,cat){document.getElementById('vid-title').textContent=title||'Module';const imgs=[IMG1,IMG2,IMG3];document.getElementById('vidThumb').src=imgs[Math.floor(Math.random()*imgs.length)];document.getElementById('vid-modal').classList.add('open');}
+function openQuizModal(){document.getElementById('qz-body').innerHTML='<div style="text-align:center;margin-bottom:16px;"><span style="font-size:11px;font-weight:700;color:var(--blue);background:var(--blue-light);padding:3px 10px;border-radius:8px;">MATCH THE MATTRESS</span></div><div class="qz-q">A customer says: "I wake up with lower back pain every morning." Which mattress do you recommend?</div><div class="qz-opts" id="qz-opts"><button class="qz-op" onclick="selQz(this,false)">Sleepwell Dual Comfort</button><button class="qz-op" onclick="selQz(this,true)">Sleepwell Ortho Plus</button><button class="qz-op" onclick="selQz(this,false)">Sleepwell Activa</button><button class="qz-op" onclick="selQz(this,false)">Sleepwell Natural Latex</button></div>';document.getElementById('qz-modal').classList.add('open');}
+function openChatModal(){document.getElementById('chat-modal').classList.add('open');setTimeout(()=>{document.getElementById('chatInp').focus();},400);}
+function clModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-ov').forEach(o=>{o.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});});
+
+/* Video play */
+function playVid(btn){btn.innerHTML='<i class="fas fa-pause"></i>';setTimeout(()=>{btn.innerHTML='<i class="fas fa-redo"></i>';showXp('+20 XP — Video Completed!');spawnConfetti(btn.closest('.vid-area'));},2500);}
+
+/* Quiz */
+function selQz(btn,ok){document.querySelectorAll('#qz-opts .qz-op').forEach(o=>{o.classList.add('disabled');if(o===btn&&ok)o.classList.add('correct');if(o===btn&&!ok)o.classList.add('wrong');if(!ok&&o.textContent.includes('Ortho Plus'))o.classList.add('correct');});setTimeout(()=>{const b=document.getElementById('qz-body');const xp=ok?50:10;const ic=ok?'fa-check-circle':'fa-lightbulb';const cl=ok?'var(--green)':'var(--gold)';const tt=ok?'Correct!':'Not Quite!';const ms=ok?'Ortho Plus features zoned lumbar support designed for back pain relief.':'The correct answer is Sleepwell Ortho Plus — its zoned support targets lower back pain.';b.innerHTML='<div class="qz-result"><i class="fas '+ic+'" style="font-size:48px;color:'+cl+';display:block;margin-bottom:12px;"></i><h3>'+tt+'</h3><p>'+ms+'</p><div class="qz-xpr"><i class="fas fa-star"></i> +'+xp+' XP</div><br><button class="qz-cont" onclick="clModal(\'qz-modal\');showXp(\'+'+xp+' XP Earned!\');spawnConfetti(document.querySelector(\'.journey-map\')||document.querySelector(\'#screen-home\'));">Continue</button></div>';},800);}
+
+/* Chat */
+const jResp={'ortho':'Sleepwell Ortho Plus is our flagship orthopedic mattress.\n\n• 5-zone lumbar support system\n• High-density PU foam core\n• Edge-to-edge support\n• Ideal for back pain customers\n\nPro tip: Always ask about morning stiffness before recommending.','activa':'Sleepwell Activa is our best-selling mid-range option:\n\n• High-density foam for lasting comfort\n• Breathable quilting cover\n• Anti-microbial treatment\n• Great value starting at ₹12,999\n\nPitch it to young professionals and value-conscious buyers.','dual':'Sleepwell Dual Comfort is unique — reversible:\n\n• One soft side, one firm side\n• Rebonded foam core for durability\n• Perfect for couples with different preferences\n• Starting at just ₹9,499\n\nGreat hook: "Two mattresses in one!"','expensive':'Handle price objections:\n\n1. Break down cost per night: "At ₹25,000 for 8 years, that\'s just ₹8.50 per night!"\n2. Compare value, not price\n3. Share the 50+ year Sleepwell trust\n4. Offer EMI options','compare':'Quick comparison:\n\n• Activa — Value pick, all-round comfort\n• Dual Comfort — Best for undecided/couples\n• Ortho Plus — Back pain specialists\n• Profile — Premium memory foam luxury\n\nWhich one interests you?','default':'Great question! I can help you with:\n\n• Compare two mattress models?\n• Handle a specific customer objection?\n• Suggest a selling technique?\n\nJust ask and I\'ll give you a tailored answer!'};
+function sendChat(){const inp=document.getElementById('chatInp');const m=inp.value.trim();if(!m)return;inp.value='';const c=document.getElementById('chatMsgs');const ud=document.createElement('div');ud.className='chat-msg user';ud.innerHTML='<div class="chat-bub">'+escH(m)+'</div>';c.appendChild(ud);const td=document.createElement('div');td.className='chat-msg bot';td.innerHTML='<div class="chat-av-sm"><i class="fas fa-moon" style="font-size:11px;"></i></div><div class="chat-bub" style="color:var(--text-muted);font-style:italic;">Typing...</div>';c.appendChild(td);c.scrollTop=c.scrollHeight;setTimeout(()=>{c.removeChild(td);let r=jResp.default;const l=m.toLowerCase();if(l.includes('ortho')||l.includes('back pain')||l.includes('back'))r=jResp.ortho;else if(l.includes('activa'))r=jResp.activa;else if(l.includes('dual'))r=jResp.dual;else if(l.includes('expensive')||l.includes('price')||l.includes('cost')||l.includes('budget'))r=jResp.expensive;else if(l.includes('compare')||l.includes('difference')||l.includes('which')||l.includes('vs'))r=jResp.compare;const bd=document.createElement('div');bd.className='chat-msg bot';bd.innerHTML='<div class="chat-av-sm"><i class="fas fa-moon" style="font-size:11px;"></i></div><div class="chat-bub">'+r.replace(/\n/g,'<br>')+'</div>';c.appendChild(bd);c.scrollTop=c.scrollHeight;},1000+Math.random()*500);}
+function escH(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+
+/* XP Toast */
+function showXp(t){const el=document.getElementById('xp-toast');document.getElementById('xp-txt').textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2500);}
+
+/* Confetti */
+function spawnConfetti(container){if(!container)return;const r=container.getBoundingClientRect();const pr=document.getElementById('phone').getBoundingClientRect();const cx=r.left-pr.left+r.width/2;const cy=r.top-pr.top+r.height/2;const cols=['#5E9A64','#C49A2A','#6BA5C4','#D45B5B','#8B5FBF','#FFD700'];for(let i=0;i<24;i++){const p=document.createElement('div');p.className='confetti-piece';p.style.left=(cx+(Math.random()-0.5)*100)+'px';p.style.top=(cy+(Math.random()-0.5)*40)+'px';p.style.background=cols[Math.floor(Math.random()*cols.length)];p.style.animation='confettiFall '+(0.8+Math.random()*0.6)+'s ease-out '+(Math.random()*0.2)+'s forwards';p.style.transform='rotate('+Math.random()*360+'deg)';document.getElementById('phone').appendChild(p);setTimeout(()=>p.remove(),2000);}}
+
+/* Reel Like */
+function toggleReelLike(action){
+  const icon=action.querySelector('.reel-action-icon');
+  const label=action.querySelector('.reel-action-label');
+  const isLiked=action.classList.contains('liked-state');
+  if(isLiked){
+    action.classList.remove('liked-state');
+    icon.classList.remove('liked-icon');
+    icon.innerHTML='<i class="far fa-heart"></i>';
+    const txt=label.textContent;
+    const num=parseFloat(txt.replace('K',''))*1000;
+    label.textContent=formatReelCount(Math.max(0,num-1));
+  }else{
+    action.classList.add('liked-state');
+    icon.classList.add('liked-icon');
+    icon.innerHTML='<i class="fas fa-heart"></i>';
+    const txt=label.textContent;
+    const num=parseFloat(txt.replace('K',''))*1000;
+    label.textContent=formatReelCount(num+1);
+    spawnConfetti(action.closest('.reel-slide')||document.getElementById('phone'));
+  }
+}
+function formatReelCount(n){
+  if(n>=1000)return(n/1000).toFixed(1).replace(/\.0$/,'')+'K';
+  return n.toString();
+}
+
+/* Reel Bookmark */
+function toggleReelBookmark(action){
+  const icon=action.querySelector('.reel-action-icon');
+  const label=action.querySelector('.reel-action-label');
+  const isSaved=action.classList.contains('saved-state');
+  if(isSaved){
+    action.classList.remove('saved-state');
+    icon.innerHTML='<i class="far fa-bookmark"></i>';
+    label.textContent='Save';
+  }else{
+    action.classList.add('saved-state');
+    icon.innerHTML='<i class="fas fa-bookmark" style="color:var(--gold);"></i>';
+    label.textContent='Saved';
+    showXp('+10 XP — Reel Saved!');
+  }
+}
+
+/* Reel Sound Toggle */
+function toggleReelSound(btn){
+  const icon=btn.querySelector('i');
+  if(icon.classList.contains('fa-volume-up')){
+    icon.className='fas fa-volume-mute';
+    btn.style.opacity='0.5';
+  }else{
+    icon.className='fas fa-volume-up';
+    btn.style.opacity='1';
+  }
+}
+
+/* Reel Follow Toggle */
+function toggleFollow(btn){
+  if(btn.classList.contains('following')){
+    btn.classList.remove('following');
+    btn.textContent='Follow';
+  }else{
+    btn.classList.add('following');
+    btn.textContent='Following';
+    showXp('+5 XP — Following Champion!');
+  }
+}
+
+/* Reel Comments */
+function showReelComments(){
+  showXp('Comments coming soon!');
+}
+
+/* Create Reel */
+function openCreateReelModal(){
+  document.getElementById('create-reel-modal').classList.add('open');
+}
+function handleReelFile(input){
+  if(input.files&&input.files[0]){
+    const file=input.files[0];
+    const area=document.getElementById('reelUploadArea');
+    const prompt=document.getElementById('reelUploadPrompt');
+    if(file.type.startsWith('video/')){
+      prompt.innerHTML='<i class="fas fa-check-circle" style="color:var(--green);"></i><h4>'+file.name+'</h4><p>Video selected — ready to publish!</p>';
+      area.style.borderColor='var(--green)';
+      area.style.borderStyle='solid';
+    }else{
+      prompt.innerHTML='<i class="fas fa-exclamation-triangle" style="color:var(--gold);"></i><h4>Please select a video file</h4><p>MP4, MOV, or WEBM supported</p>';
+    }
+  }
+}
+function recordReel(){
+  showXp('Camera opening for reel recording...');
+  const area=document.getElementById('reelUploadArea');
+  const prompt=document.getElementById('reelUploadPrompt');
+  prompt.innerHTML='<i class="fas fa-video" style="color:var(--green);"></i><h4>Recording Mode</h4><p>Camera would open here on a real device</p>';
+  area.style.borderColor='var(--green)';
+  area.style.borderStyle='solid';
+}
+function addReelEffects(){
+  showXp('Effects & filters coming soon!');
+}
+function addReelTag(btn){
+  const caption=document.getElementById('reelCaption');
+  const tag=btn.textContent.trim();
+  if(!caption.value.includes(tag)){
+    caption.value=(caption.value.trim()?caption.value.trim()+' ':'')+tag+' ';
+  }
+  btn.style.background='var(--green-light)';
+  btn.style.color='var(--green-dark)';
+  btn.style.borderColor='var(--green)';
+}
+function publishReel(){
+  const caption=document.getElementById('reelCaption').value.trim();
+  if(!caption){
+    showXp('Please add a caption for your reel!');
+    return;
+  }
+  clModal('create-reel-modal');
+  showXp('+50 XP — Reel Published!');
+  spawnConfetti(document.getElementById('phone'));
+  // Reset form
+  document.getElementById('reelCaption').value='';
+  const area=document.getElementById('reelUploadArea');
+  const prompt=document.getElementById('reelUploadPrompt');
+  prompt.innerHTML='<i class="fas fa-cloud-upload-alt"></i><h4>Upload Your Reel</h4><p>Tap to select a video (9:16 format)</p>';
+  area.style.borderColor='';
+  area.style.borderStyle='';
+}
+
+/* Share */
+function openShareModal(){
+  document.getElementById('share-modal').classList.add('open');
+}
+function shareVia(platform){
+  clModal('share-modal');
+  const msgs={
+    whatsapp:'Sharing to WhatsApp...',
+    telegram:'Sharing to Telegram...',
+    instagram:'Sharing to Instagram Stories...',
+    copy:'Link copied to clipboard!',
+    champions:'Sent to fellow champions!'
+  };
+  showXp(msgs[platform]||'Shared!');
+}
+
+/* Reel slide height fix — make each reel slide fill the screen */
+function fixReelSlideHeights(){
+  const reelScreen=document.getElementById('screen-reels');
+  if(!reelScreen)return;
+  const h=reelScreen.clientHeight;
+  reelScreen.querySelectorAll('.reel-slide').forEach(slide=>{
+    slide.style.height=h+'px';
+  });
+}
+// Run on load and resize
+window.addEventListener('load',fixReelSlideHeights);
+window.addEventListener('resize',fixReelSlideHeights);
+// Also run when switching to reels screen
+const origSwScr=swScr;
+swScr=function(n,el){
+  document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const t=document.getElementById('screen-'+n);
+  if(t){t.classList.add('active');t.scrollTop=0;t.querySelectorAll('.ain').forEach(a=>{a.style.animation='none';a.offsetHeight;a.style.animation='';});}
+  // Hide/show bottom nav and jhapki for reels
+  const nav=document.getElementById('bottom-nav');
+  const jhapki=document.getElementById('jhapki-btn');
+  if(n==='reels'){
+    nav.style.opacity='0';
+    nav.style.pointerEvents='none';
+    jhapki.style.opacity='0';
+    jhapki.style.pointerEvents='none';
+    setTimeout(fixReelSlideHeights,50);
+  }else{
+    nav.style.opacity='1';
+    nav.style.pointerEvents='auto';
+    jhapki.style.opacity='1';
+    jhapki.style.pointerEvents='auto';
+  }
+};
+
+/* Keyboard nav */
+document.querySelectorAll('.nav-item').forEach(i=>{i.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();this.click();}});});
+</script>
+</body>
+</html>
